@@ -1,9 +1,25 @@
 :root {
+  color-scheme: light;
   --ink: #0a0a0a;
   --paper: #f5f5f5;
   --soft: #f3f3f1;
   --line: #d8d8d4;
   --muted: #666663;
+  --muted-secondary: #8a8a86;
+  --copy: #333331;
+  --copy-subtle: #444440;
+  --surface: #f8f8f6;
+  --surface-raised: #f7f7f5;
+  --surface-border: #e5e5e1;
+  --surface-hover-border: #bdbdb7;
+  --control-background: rgb(245 245 245 / 76%);
+  --header-background: rgb(255 255 255 / 88%);
+  --header-border: rgb(10 10 10 / 10%);
+  --orb-highlight: #fff;
+  --orb-secondary: #e8e8e2;
+  --inverse-bg: #0a0a0a;
+  --inverse-text: #f5f5f5;
+  --inverse-muted: #aaa;
   --accent: #d7ff3f;
   --header-height: 88px;
   --page-gutter: clamp(20px, 5vw, 80px);
@@ -11,6 +27,27 @@
   --radius-lg: 28px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --font: "Poppins", "Noto Sans TC", sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f3f3ef;
+  --paper: #10100f;
+  --soft: #181817;
+  --line: #343432;
+  --muted: #aaa9a4;
+  --muted-secondary: #92928d;
+  --copy: #d7d7d2;
+  --copy-subtle: #c5c5c0;
+  --surface: #1b1b1a;
+  --surface-raised: #20201e;
+  --surface-border: #343432;
+  --surface-hover-border: #62625e;
+  --control-background: rgb(16 16 15 / 76%);
+  --header-background: rgb(16 16 15 / 88%);
+  --header-border: rgb(245 245 240 / 12%);
+  --orb-highlight: #d8d8cf;
+  --orb-secondary: #44443f;
 }
 
 *,
@@ -39,6 +76,7 @@ body {
   line-height: 1.65;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  transition: color 250ms ease, background-color 250ms ease;
 }
 
 img,
@@ -132,8 +170,8 @@ button {
 
 .site-header.is-scrolled {
   min-height: 70px;
-  background: rgb(255 255 255 / 88%);
-  border-color: rgb(10 10 10 / 10%);
+  background: var(--header-background);
+  border-color: var(--header-border);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -167,6 +205,60 @@ button {
   display: flex;
   align-items: center;
   gap: clamp(18px, 3vw, 44px);
+}
+
+.header-actions,
+.preference-controls {
+  display: flex;
+  align-items: center;
+}
+
+.header-actions {
+  gap: clamp(18px, 2.5vw, 38px);
+}
+
+.preference-controls {
+  gap: 8px;
+}
+
+.preference-button {
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 11px;
+  color: var(--ink);
+  background: var(--control-background);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 250ms var(--ease-out);
+}
+
+.preference-button:hover {
+  background: var(--surface);
+  border-color: var(--surface-hover-border);
+  transform: translateY(-2px);
+}
+
+.preference-button:active {
+  transform: translateY(0) scale(0.94);
+}
+
+.theme-toggle {
+  width: 42px;
+  padding: 0;
+}
+
+.theme-toggle i {
+  font-size: 1.18rem;
+}
+
+.language-toggle {
+  min-width: 50px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .nav-link {
@@ -245,6 +337,12 @@ button {
   border-color: rgb(255 255 255 / 35%);
 }
 
+.site-header.is-contact .preference-button {
+  color: var(--inverse-text);
+  background: rgb(10 10 10 / 72%);
+  border-color: rgb(255 255 255 / 35%);
+}
+
 .site-header.is-contact .brand-mark {
   animation: contact-logo-glow 2.8s ease-in-out infinite;
 }
@@ -287,7 +385,7 @@ button {
   margin: 0;
   font-size: clamp(3.25rem, 9.4vw, 9.6rem);
   font-weight: 500;
-  line-height: 0.93;
+  line-height: 1.04;
   letter-spacing: -0.065em;
 }
 
@@ -313,7 +411,7 @@ button {
 .hero-intro {
   width: min(100%, 650px);
   margin: clamp(32px, 5vw, 64px) 0 0 auto;
-  color: #333331;
+  color: var(--copy);
   font-size: clamp(1rem, 1.4vw, 1.25rem);
 }
 
@@ -454,7 +552,7 @@ button {
   right: -8vw;
   width: clamp(240px, 35vw, 580px);
   aspect-ratio: 1;
-  background: radial-gradient(circle at 35% 30%, #fff 0 8%, var(--accent) 42%, transparent 70%);
+  background: radial-gradient(circle at 35% 30%, var(--orb-highlight) 0 8%, var(--accent) 42%, transparent 70%);
 }
 
 .hero-orb-b {
@@ -462,7 +560,7 @@ button {
   left: 38%;
   width: clamp(140px, 18vw, 300px);
   aspect-ratio: 1;
-  background: radial-gradient(circle, #e8e8e2 0, transparent 68%);
+  background: radial-gradient(circle, var(--orb-secondary) 0, transparent 68%);
 }
 
 .experience {
@@ -517,7 +615,7 @@ button {
 .experience-item p:last-child {
   max-width: 720px;
   margin: 0;
-  color: #444440;
+  color: var(--copy-subtle);
 }
 
 .experience-highlights {
@@ -526,7 +624,7 @@ button {
   max-width: 720px;
   margin: 18px 0 0;
   padding-left: 1.15em;
-  color: #444440;
+  color: var(--copy-subtle);
 }
 
 .experience-highlights li::marker {
@@ -739,7 +837,7 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 12px;
-  color: #9a9a96 !important;
+  color: var(--muted-secondary) !important;
 }
 
 .project-tags span {
@@ -760,7 +858,7 @@ button {
 
 .profile-details {
   align-self: end;
-  color: #333331;
+  color: var(--copy);
   font-size: clamp(1rem, 1.35vw, 1.2rem);
 }
 
@@ -794,8 +892,8 @@ button {
 .capability-list li {
   padding: 10px 14px;
   color: var(--ink);
-  background: #f8f8f6;
-  border: 1px solid #e5e5e1;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
   border-radius: 10px;
   box-shadow: 0 1px 3px rgb(10 10 10 / 5%);
   font-size: 0.86rem;
@@ -818,7 +916,7 @@ button {
   width: 58px;
   height: 58px;
   padding: 10px;
-  background: #f7f7f5;
+  background: var(--surface-raised);
   border: 1px solid var(--line);
   border-radius: 15px;
   transition: background-color 180ms ease, border-color 180ms ease, transform 300ms var(--ease-out);
@@ -826,7 +924,7 @@ button {
 
 .tool-icon:hover {
   background: var(--paper);
-  border-color: #bdbdb7;
+  border-color: var(--surface-hover-border);
   transform: translateY(-4px);
 }
 
@@ -842,8 +940,8 @@ button {
 .contact {
   position: relative;
   min-height: 80svh;
-  color: var(--paper);
-  background: var(--ink);
+  color: var(--inverse-text);
+  background: var(--inverse-bg);
   overflow: hidden;
   isolation: isolate;
 }
@@ -878,7 +976,7 @@ button {
 .typing-cursor {
   display: inline-block;
   margin-left: 0.08em;
-  color: var(--paper);
+  color: var(--inverse-text);
   font-weight: 400;
   animation: typing-cursor-blink 800ms steps(1, end) infinite;
 }
@@ -929,7 +1027,7 @@ button {
 
 .contact-footer {
   margin-top: 56px;
-  color: #aaa;
+  color: var(--inverse-muted);
   font-size: 0.82rem;
 }
 
@@ -943,15 +1041,15 @@ button {
 }
 
 .social-links a:hover {
-  color: var(--paper);
+  color: var(--inverse-text);
 }
 
 .site-footer {
   padding: 24px var(--page-gutter);
-  color: var(--muted);
+  color: var(--inverse-muted);
   font-size: 0.75rem;
   border-top: 1px solid #242422;
-  background: var(--ink);
+  background: var(--inverse-bg);
 }
 
 .site-footer p {
@@ -959,7 +1057,7 @@ button {
 }
 
 .site-footer a {
-  color: var(--paper);
+  color: var(--inverse-text);
 }
 
 .reveal {
@@ -1348,9 +1446,14 @@ button {
   }
 
   .brand,
+  .preference-controls,
   .menu-toggle {
     position: relative;
     z-index: 102;
+  }
+
+  .header-actions {
+    gap: 12px;
   }
 
   .menu-toggle { display: grid; }
@@ -1431,7 +1534,13 @@ button {
   .site-header.is-menu-open .menu-toggle {
     color: var(--ink);
     background: var(--paper);
-    border-color: #c8c8c4;
+    border-color: var(--surface-hover-border);
+  }
+
+  .site-header.is-menu-open .preference-button {
+    color: var(--ink);
+    background: var(--paper);
+    border-color: var(--line);
   }
 
   .nav-link {
@@ -1475,11 +1584,15 @@ button {
 
   .site-header { padding: 12px var(--page-gutter); }
   .menu-toggle { width: 42px; height: 42px; }
+  .preference-controls { gap: 6px; }
+  .preference-button { height: 40px; min-width: 40px; }
+  .theme-toggle { width: 40px; }
+  .language-toggle { min-width: 46px; padding: 0 9px; }
 
   .hero { min-height: auto; padding-top: 116px; padding-bottom: 72px; }
   .hero-title {
     font-size: clamp(2.65rem, 13.5vw, 4.6rem);
-    line-height: 0.98;
+    line-height: 1.06;
     letter-spacing: -0.055em;
   }
   .eyebrow { margin-bottom: 20px; font-size: 0.68rem; }

@@ -1,3 +1,184 @@
+const THEME_STORAGE_KEY = "jimmy-portfolio-theme";
+const LANGUAGE_STORAGE_KEY = "jimmy-portfolio-language";
+
+const translations = {
+  zh: {
+    pageTitle: "Jimmy — 作品集",
+    metaDescription: "Jimmy 的 UI/UX、產品設計與數位體驗作品集。",
+    ogDescription: "Jimmy 精選的產品、UI/UX 與數位體驗設計作品。",
+    imageAlt: "Jimmy UI/UX 設計作品集預覽",
+    skipLink: "跳至主要內容",
+    brandLabel: "Jimmy，返回首頁",
+    primaryNavigation: "主要導覽",
+    displaySettings: "顯示設定",
+    navHome: "首頁",
+    navWork: "關於與作品",
+    navExperience: "經歷",
+    navContact: "聯絡",
+    heroIntro: "我是 Jimmy，UI/UX Designer，專注於將複雜的需求轉化為清楚、直覺且具有商業價值的數位體驗。從策略、使用者流程到高擬真介面，打造能被理解，也能被使用的設計。",
+    viewWork: "查看作品",
+    workTogether: "合作洽詢",
+    professionalHighlights: "專業亮點",
+    statExperience: "2+ 年<br />UI/UX 設計經驗",
+    statPlatforms: "Web · iOS · Android<br />跨平台產品設計",
+    statOptimization: "0 → 1 &amp; Optimization<br />從概念到迭代優化",
+    scrollToWork: "捲動至關於與作品",
+    scroll: "向下捲動",
+    workIndex: "01 / 關於與作品",
+    projectsTitle: "精選專案",
+    projectsCopy: "我相信好的設計不只要好看，更需要解決正確的問題。以下為精選專案；每一個案例皆能點擊查看完整背景、方法與成果。",
+    profileIndex: "02 / 個人簡介",
+    profileTitle: "連結人、產品與可能性的設計師。",
+    profileCopy: "我以研究與系統思考找出真正的問題，再用原型與視覺設計把想法變成可驗證的體驗。習慣跨職能協作，也重視每一個微互動帶來的感受。",
+    capabilitiesTitle: "專業能力",
+    designCapabilities: "設計專業能力",
+    toolsTitle: "工具",
+    designTools: "設計與開發工具",
+    experienceIndex: "03 / 經歷",
+    experienceTitle: "工作經歷",
+    experienceCopy: "以 UI/UX 設計串起商業目標、使用者需求與開發落地，累積 Web、iOS 與 Android 跨平台產品經驗。",
+    experienceCurrentPeriod: "2025/06 — 現職",
+    experienceOneA: "多國語系市場設計，支援不同市場的產品體驗與介面需求。",
+    experienceOneB: "執行 Design QA，並透過 Jira tracking 追蹤問題與驗收進度。",
+    experienceOneC: "使用 After Effects 製作 GIF 入口動畫圖。",
+    experienceOneD: "建置 Design Token 與 Component，建立可延伸的 Design System。",
+    experienceTwoCopy: "負責網站資訊架構、Sitemap 與流程規劃，並製作以下專案：",
+    experienceThreeCopy: "參與 Marble Gaming 遊戲專案，負責直播字卡設計，以及遊戲獲獎相關 UI 設計。",
+    experienceFourCopy: "參與多個網站專案的 Wireframe、會員專區與購物車流程優化：",
+    unavailableLink: "未提供連結",
+    contactIndex: "04 / 聯絡",
+    contactTitle: "有合作想法嗎？",
+    contactLocation: "目前位於台灣，歡迎交流與合作",
+    behanceLabel: "Behance 作品集",
+    emailLabel: "寄送電子郵件",
+    rightsReserved: "保留所有權利。",
+    backToTop: "返回頂端",
+    closeProject: "關閉專案詳情",
+    challenge: "挑戰",
+    approach: "方法",
+    outcome: "成果",
+    relatedProjects: "其他專案",
+    back: "回上一頁",
+    openNavigation: "開啟導覽選單",
+    closeNavigation: "關閉導覽選單",
+    switchToDark: "切換至深色模式",
+    switchToLight: "切換至淺色模式",
+    switchLanguage: "Switch to English",
+    openCaseStudy: "開啟 {title} 專案詳情",
+    viewProject: "查看專案 {title}",
+    projectImage: "{title} 專案圖片 {number}",
+    role: "角色",
+    duration: "時程",
+    tools: "工具"
+  },
+  en: {
+    pageTitle: "Jimmy — Portfolio",
+    metaDescription: "Jimmy's portfolio of UI/UX, product design, and digital experiences.",
+    ogDescription: "Selected product, UI/UX, and digital experience work by Jimmy.",
+    imageAlt: "Jimmy UI/UX design portfolio preview",
+    skipLink: "Skip to main content",
+    brandLabel: "Jimmy, back to home",
+    primaryNavigation: "Primary navigation",
+    displaySettings: "Display settings",
+    navHome: "Home",
+    navWork: "About & Work",
+    navExperience: "Experience",
+    navContact: "Contact",
+    heroIntro: "I'm Jimmy, a UI/UX Designer focused on turning complex requirements into clear, intuitive digital experiences with business value. From strategy and user flows to high-fidelity interfaces, I create designs that are easy to understand and use.",
+    viewWork: "View work",
+    workTogether: "Work together",
+    professionalHighlights: "Professional highlights",
+    statExperience: "2+ Years<br />UI/UX design experience",
+    statPlatforms: "Web · iOS · Android<br />Cross-platform product design",
+    statOptimization: "0 → 1 &amp; Optimization<br />From concept to iteration",
+    scrollToWork: "Scroll to About and Work",
+    scroll: "Scroll",
+    workIndex: "01 / About & Work",
+    projectsTitle: "Selected projects",
+    projectsCopy: "I believe good design should do more than look good—it should solve the right problem. Explore these selected projects for the full context, process, and outcomes.",
+    profileIndex: "02 / Profile",
+    profileTitle: "A designer who connects people, product and possibility.",
+    profileCopy: "I use research and systems thinking to uncover the real problem, then turn ideas into testable experiences through prototyping and visual design. I work comfortably across disciplines and care deeply about how every micro-interaction feels.",
+    capabilitiesTitle: "Capabilities",
+    designCapabilities: "Design capabilities",
+    toolsTitle: "Tools",
+    designTools: "Design and development tools",
+    experienceIndex: "03 / Experience",
+    experienceTitle: "Work experience",
+    experienceCopy: "I connect business goals, user needs, and development through UI/UX design, with cross-platform experience across Web, iOS, and Android products.",
+    experienceCurrentPeriod: "2025/06 — Present",
+    experienceOneA: "Designed localized product experiences and interfaces for multiple international markets.",
+    experienceOneB: "Conducted Design QA and tracked issues and acceptance progress through Jira tracking.",
+    experienceOneC: "Created animated GIF entry visuals with After Effects.",
+    experienceOneD: "Built Design Tokens and Components for a scalable Design System.",
+    experienceTwoCopy: "Planned website information architecture, Sitemap, and user flows, and delivered the following projects:",
+    experienceThreeCopy: "Contributed to the Marble Gaming project, designing live-stream graphics and reward-related game UI.",
+    experienceFourCopy: "Created Wireframes and optimized member-area and shopping-cart flows across multiple website projects:",
+    unavailableLink: "No link available",
+    contactIndex: "04 / Contact",
+    contactTitle: "Have a project in mind?",
+    contactLocation: "Based in Taiwan and open to conversations and collaborations",
+    behanceLabel: "Behance portfolio",
+    emailLabel: "Send email",
+    rightsReserved: "All rights reserved.",
+    backToTop: "Back to top",
+    closeProject: "Close project details",
+    challenge: "Challenge",
+    approach: "Approach",
+    outcome: "Outcome",
+    relatedProjects: "Related projects",
+    back: "Back",
+    openNavigation: "Open navigation",
+    closeNavigation: "Close navigation",
+    switchToDark: "Switch to dark mode",
+    switchToLight: "Switch to light mode",
+    switchLanguage: "切換至繁體中文",
+    openCaseStudy: "Open the {title} case study",
+    viewProject: "View project {title}",
+    projectImage: "{title} project image {number}",
+    role: "Role",
+    duration: "Duration",
+    tools: "Tools"
+  }
+};
+
+function readPreference(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch (error) {
+    return null;
+  }
+}
+
+function savePreference(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (error) {
+    // The controls still work for the current page if storage is unavailable.
+  }
+}
+
+let currentLanguage = readPreference(LANGUAGE_STORAGE_KEY) === "en" ? "en" : "zh";
+
+function translate(key, replacements = {}) {
+  const template = translations[currentLanguage][key] || translations.zh[key] || key;
+  return Object.entries(replacements).reduce(
+    (result, [name, value]) => result.replaceAll(`{${name}}`, value),
+    template
+  );
+}
+
+function localizedValue(value) {
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    return value[currentLanguage] || value.zh || value.en || "";
+  }
+  return value || "";
+}
+
+function localizedTags(project) {
+  return (project.tags || []).map(localizedValue);
+}
+
 // Replace these sample projects with real case studies when they are ready.
 const projects = [
   {
@@ -6,7 +187,10 @@ const projects = [
     filter: "visual",
     color: "#1b1017",
     tags: ["# ChatGPT", "# Figma Motion"],
-    summary: "此為 Slots 老虎機介面設計，採用日式溫泉與妖怪文化作為視覺主題，結合角色、符號與入場動態，營造鮮明且帶有奇幻氛圍的遊戲體驗。",
+    summary: {
+      zh: "此為 Slots 老虎機介面設計，採用日式溫泉與妖怪文化作為視覺主題，結合角色、符號與入場動態，營造鮮明且帶有奇幻氛圍的遊戲體驗。",
+      en: "A Slots interface inspired by Japanese hot springs and yōkai culture. Characters, symbols, and entry animations come together to create a vivid game experience with a distinctive fantasy atmosphere."
+    },
     thumbnail: {
       src: "assets/projects/ayashi-no-yu/cover-card.jpg",
       width: 960,
@@ -43,7 +227,10 @@ const projects = [
     filter: "visual",
     color: "#f2c62d",
     tags: ["#ChatGPT", "#Figma", "#Sprite sheet"],
-    summary: "此專案為以可愛 IP 角色為核心的小遊戲設計，透過每日登入即可領取免費遊玩機會的機制，提高玩家回訪與參與意願，並以輕量、有趣的互動體驗帶動網站曝光與新玩家導入。",
+    summary: {
+      zh: "此專案為以可愛 IP 角色為核心的小遊戲設計，透過每日登入即可領取免費遊玩機會的機制，提高玩家回訪與參與意願，並以輕量、有趣的互動體驗帶動網站曝光與新玩家導入。",
+      en: "A mini-game centered on a charming IP character. Daily free-play rewards encourage return visits and participation, while the lightweight interactions increase site exposure and attract new players."
+    },
     thumbnail: {
       src: "assets/projects/monster-game/iphone-mockup.webp",
       width: 1672,
@@ -133,8 +320,11 @@ const projects = [
     category: "UI/UX Design",
     filter: "uiux",
     color: "#20232c",
-    tags: ["#Figma", "#上線首月五萬人註冊"],
-    summary: "此專案為以 IP 吉祥物為品牌核心的 Casino 包網平台，角色、活動視覺與遊戲入口設計，提升網站辨識度與玩家探索效率，並在上線首月累積超過五萬名玩家註冊。",
+    tags: ["#Figma", { zh: "#上線首月五萬人註冊", en: "#50K registrations in the first month" }],
+    summary: {
+      zh: "此專案為以 IP 吉祥物為品牌核心的 Casino 包網平台，角色、活動視覺與遊戲入口設計，提升網站辨識度與玩家探索效率，並在上線首月累積超過五萬名玩家註冊。",
+      en: "A Casino platform built around a branded IP mascot. Character design, campaign visuals, and game-entry interfaces improved recognition and discovery, helping the product reach more than 50,000 registrations in its first month."
+    },
     thumbnail: {
       src: "assets/projects/casino-platform/cover-card.jpg",
       width: 960,
@@ -213,10 +403,13 @@ const projects = [
     filter: "uiux",
     color: "#1737c8",
     tags: ["#Figma", "#Sitemap"],
-    summary: "專案設計 Sitemap、Wireframe 產出。",
+    summary: {
+      zh: "專案設計 Sitemap、Wireframe 產出。",
+      en: "Delivered the project's Sitemap and Wireframes."
+    },
     website: {
       url: "https://www.aisolutions.com.tw/",
-      label: "前往宜國科技網站"
+      label: { zh: "前往宜國科技網站", en: "Visit the 宜國科技 website" }
     },
     thumbnail: {
       src: "assets/projects/ai-solutions/cover-card.jpg",
@@ -257,7 +450,10 @@ const projects = [
     filter: "uiux",
     color: "#21afe5",
     tags: ["#SideProject", "#User Flow", "#User Research"],
-    summary: "專案發想源自在逛百貨時的觀察，思考如何運用 APP 串連消費者與商家，打造更完整的逛店、選購與服務體驗。",
+    summary: {
+      zh: "專案發想源自在逛百貨時的觀察，思考如何運用 APP 串連消費者與商家，打造更完整的逛店、選購與服務體驗。",
+      en: "Inspired by observations while visiting department stores, this concept explores how an APP can connect shoppers and merchants to create a more complete browsing, purchasing, and service experience."
+    },
     thumbnail: {
       src: "assets/projects/syntrend-app/cover-card.jpg",
       width: 960,
@@ -364,7 +560,10 @@ const projects = [
     filter: "uiux",
     color: "#a3241c",
     tags: ["#figma"],
-    summary: "宮廟製作。",
+    summary: {
+      zh: "宮廟網站設計與製作。",
+      en: "Website design and production for a local temple."
+    },
     thumbnail: {
       src: "assets/projects/junfu-temple/cover-card.jpg",
       width: 960,
@@ -390,6 +589,9 @@ const dialogMedia = dialog.querySelector("#dialog-media");
 const dialogRelated = dialog.querySelector("#dialog-related");
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".site-nav");
+const themeButton = document.querySelector(".theme-toggle");
+const languageButton = document.querySelector(".language-toggle");
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let lastProjectTrigger = null;
 let dialogCloseTimer = null;
@@ -428,12 +630,12 @@ function projectCard(project, index) {
     ? `<img class="project-thumb-image" src="${project.thumbnail.src}" width="${project.thumbnail.width}" height="${project.thumbnail.height}" alt="" loading="lazy" decoding="async"${thumbnailPosition} />`
     : `<span class="thumb-number">${project.id}</span>`;
   const projectMeta = project.tags
-    ? `<p class="project-tags">${project.tags.map((tag) => `<span>${tag}</span>`).join("")}</p>`
+    ? `<p class="project-tags">${localizedTags(project).map((tag) => `<span>${tag}</span>`).join("")}</p>`
     : `<p>${project.category}</p>`;
   const projectYear = project.year ? `<span class="project-year">${project.year}</span>` : "";
 
   article.innerHTML = `
-    <button class="project-trigger" type="button" data-project="${project.id}" aria-label="Open ${project.title} case study">
+    <button class="project-trigger" type="button" data-project="${project.id}" aria-label="${translate("openCaseStudy", { title: project.title })}">
       <span class="project-thumb${project.thumbnail ? " has-image" : ""}" style="--project-color: ${project.color}">
         ${thumbnail}
         <span class="thumb-icon"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
@@ -454,16 +656,19 @@ function renderProjects() {
   grid.replaceChildren(...projects.map(projectCard));
 }
 
-function renderProjectMediaItem(item) {
+function renderProjectMediaItem(item, index, project) {
   const fitClass = item.fit === "contain" ? " is-contained" : "";
   const label = item.title ? `<h3 class="dialog-media-label">${item.title}</h3>` : "";
+  const accessibleLabel = currentLanguage === "zh"
+    ? item.label || item.alt || translate("projectImage", { title: project.title, number: index + 1 })
+    : item.labelEn || item.altEn || translate("projectImage", { title: project.title, number: index + 1 });
 
   if (item.type === "video") {
     return `
       <div class="dialog-media-entry">
         ${label}
         <div class="dialog-media-item${fitClass}">
-          <video controls loop muted playsinline preload="metadata" poster="${item.poster}" width="${item.width}" height="${item.height}" aria-label="${item.label}">
+          <video controls loop muted playsinline preload="metadata" poster="${item.poster}" width="${item.width}" height="${item.height}" aria-label="${accessibleLabel}">
             <source src="${item.src}" type="video/webm" />
           </video>
         </div>
@@ -475,7 +680,7 @@ function renderProjectMediaItem(item) {
     <div class="dialog-media-entry">
       ${label}
       <div class="dialog-media-item${fitClass}">
-        <img src="${item.src}" width="${item.width}" height="${item.height}" alt="${item.alt}" loading="lazy" decoding="async" />
+        <img src="${item.src}" width="${item.width}" height="${item.height}" alt="${accessibleLabel}" loading="lazy" decoding="async" />
       </div>
     </div>
   `;
@@ -496,10 +701,10 @@ function renderRelatedProjects(projectId) {
     const preview = project.thumbnail
       ? `<img src="${project.thumbnail.src}" width="${project.thumbnail.width}" height="${project.thumbnail.height}" alt="" loading="lazy" decoding="async" />`
       : `<span class="dialog-related-placeholder" style="--related-color: ${project.color}">${project.id}</span>`;
-    const category = project.tags ? project.tags.join(" · ") : project.category;
+    const category = project.tags ? localizedTags(project).join(" · ") : project.category;
 
     return `
-      <button class="dialog-related-card" type="button" data-related-project="${project.id}" aria-label="查看專案 ${project.title}">
+      <button class="dialog-related-card" type="button" data-related-project="${project.id}" aria-label="${translate("viewProject", { title: project.title })}">
         <span class="dialog-related-preview">${preview}</span>
         <span class="dialog-related-meta">
           <span>
@@ -525,26 +730,26 @@ function openProject(projectId, trigger) {
   dialog.dataset.projectId = project.id;
   dialog.classList.toggle("is-media-project", isMediaProject);
   document.querySelector("#dialog-kicker").textContent = project.tags
-    ? project.tags.join("  ")
+    ? localizedTags(project).join("  ")
     : `${project.category} · ${project.year}`;
   document.querySelector("#dialog-title").textContent = project.title;
-  document.querySelector("#dialog-summary").textContent = project.summary || "";
+  document.querySelector("#dialog-summary").textContent = localizedValue(project.summary);
   const websiteLink = document.querySelector("#dialog-website");
   websiteLink.hidden = !project.website;
   websiteLink.href = project.website?.url || "#";
-  websiteLink.querySelector("span").textContent = project.website?.label || "";
-  document.querySelector("#dialog-challenge").textContent = project.challenge || "";
-  document.querySelector("#dialog-approach").textContent = project.approach || "";
-  document.querySelector("#dialog-outcome").textContent = project.outcome || "";
+  websiteLink.querySelector("span").textContent = localizedValue(project.website?.label);
+  document.querySelector("#dialog-challenge").textContent = localizedValue(project.challenge);
+  document.querySelector("#dialog-approach").textContent = localizedValue(project.approach);
+  document.querySelector("#dialog-outcome").textContent = localizedValue(project.outcome);
 
   dialogMedia.innerHTML = isMediaProject
-    ? project.media.map(renderProjectMediaItem).join("")
+    ? project.media.map((item, index) => renderProjectMediaItem(item, index, project)).join("")
     : "";
 
   document.querySelector("#dialog-meta").innerHTML = isMediaProject ? "" : `
-    <div><span>Role</span><strong>${project.role}</strong></div>
-    <div><span>Duration</span><strong>${project.duration}</strong></div>
-    <div><span>Tools</span><strong>${project.tools}</strong></div>
+    <div><span>${translate("role")}</span><strong>${localizedValue(project.role)}</strong></div>
+    <div><span>${translate("duration")}</span><strong>${localizedValue(project.duration)}</strong></div>
+    <div><span>${translate("tools")}</span><strong>${localizedValue(project.tools)}</strong></div>
   `;
   renderRelatedProjects(project.id);
 
@@ -569,8 +774,6 @@ function closeProject() {
     if (dialog.open) dialog.close();
   }, 220);
 }
-
-renderProjects();
 
 grid.addEventListener("click", (event) => {
   const trigger = event.target.closest(".project-trigger");
@@ -600,17 +803,79 @@ dialog.addEventListener("close", () => {
   lastProjectTrigger?.focus();
 });
 
+function updateThemeControl(theme) {
+  const isDark = theme === "dark";
+  themeButton.setAttribute("aria-label", translate(isDark ? "switchToLight" : "switchToDark"));
+  themeButton.querySelector("i").className = isDark ? "ph ph-sun" : "ph ph-moon";
+}
+
+function applyTheme(theme, persist = true) {
+  const nextTheme = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = nextTheme;
+  themeColorMeta.content = nextTheme === "dark" ? "#10100f" : "#f5f5f5";
+  updateThemeControl(nextTheme);
+  if (persist) savePreference(THEME_STORAGE_KEY, nextTheme);
+}
+
+function applyLanguage(language, persist = true) {
+  currentLanguage = language === "en" ? "en" : "zh";
+  document.documentElement.lang = currentLanguage === "zh" ? "zh-Hant" : "en";
+  document.documentElement.dataset.language = currentLanguage;
+
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    element.textContent = translate(element.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach((element) => {
+    element.innerHTML = translate(element.dataset.i18nHtml);
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+    element.setAttribute("aria-label", translate(element.dataset.i18nAria));
+  });
+
+  document.title = translate("pageTitle");
+  document.querySelector('meta[name="description"]').content = translate("metaDescription");
+  document.querySelector('meta[property="og:title"]').content = translate("pageTitle");
+  document.querySelector('meta[property="og:description"]').content = translate("ogDescription");
+  document.querySelector('meta[property="og:locale"]').content = currentLanguage === "zh" ? "zh_TW" : "en_US";
+  document.querySelector('meta[property="og:image:alt"]').content = translate("imageAlt");
+  document.querySelector('meta[name="twitter:title"]').content = translate("pageTitle");
+  document.querySelector('meta[name="twitter:description"]').content = translate("ogDescription");
+  document.querySelector('meta[name="twitter:image:alt"]').content = translate("imageAlt");
+
+  languageButton.textContent = currentLanguage === "zh" ? "EN" : "中文";
+  languageButton.setAttribute("aria-label", translate("switchLanguage"));
+  typingMessage = translate("contactTitle");
+  typingCycleStart = null;
+  typingText.textContent = typingMessage;
+  renderProjects();
+  setMenuState(navigation.classList.contains("is-open"));
+  updateThemeControl(document.documentElement.dataset.theme);
+
+  if (dialog.open && dialog.dataset.projectId) {
+    openProject(dialog.dataset.projectId, lastProjectTrigger);
+  }
+  if (persist) savePreference(LANGUAGE_STORAGE_KEY, currentLanguage);
+}
+
 function setMenuState(isOpen) {
   navigation.classList.toggle("is-open", isOpen);
   document.querySelector("#site-header").classList.toggle("is-menu-open", isOpen);
   document.body.classList.toggle("is-menu-open", isOpen);
   menuButton.setAttribute("aria-expanded", String(isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+  menuButton.setAttribute("aria-label", translate(isOpen ? "closeNavigation" : "openNavigation"));
   menuButton.querySelector("i").className = isOpen ? "ph ph-x" : "ph ph-list";
 }
 
 menuButton.addEventListener("click", () => {
   setMenuState(!navigation.classList.contains("is-open"));
+});
+
+themeButton.addEventListener("click", () => {
+  applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+});
+
+languageButton.addEventListener("click", () => {
+  applyLanguage(currentLanguage === "zh" ? "en" : "zh");
 });
 
 document.querySelectorAll(".site-nav a").forEach((link) => {
@@ -759,7 +1024,7 @@ window.addEventListener("pointermove", emitContactParticles, { passive: true });
 window.addEventListener("resize", resizeContactParticles, { passive: true });
 resizeContactParticles();
 const typingText = document.querySelector(".typing-text");
-const typingMessage = "Have a project in mind?";
+let typingMessage = translate("contactTitle");
 const typingCycleDuration = 6000;
 let typingAnimationFrame = null;
 let typingCycleStart = null;
@@ -850,4 +1115,6 @@ window.addEventListener("scroll", () => {
 window.addEventListener("resize", updateScrollEffects, { passive: true });
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
+applyTheme(document.documentElement.dataset.theme, false);
+applyLanguage(currentLanguage, false);
 updateScrollEffects();

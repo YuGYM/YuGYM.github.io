@@ -4,6 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <script>
+      (() => {
+        let savedTheme;
+        try {
+          savedTheme = localStorage.getItem("jimmy-portfolio-theme");
+        } catch (error) {
+          savedTheme = null;
+        }
+        const theme = savedTheme === "light" || savedTheme === "dark"
+          ? savedTheme
+          : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DYWCBDSKFZ"></script>
     <script>
@@ -13,39 +28,39 @@
       gtag('config', 'G-DYWCBDSKFZ');
     </script>
 
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f5f5f5" />
     <meta
       name="description"
       content="Jimmy 的 UI/UX、產品設計與數位體驗作品集。"
     />
     <link rel="canonical" href="https://yugym.github.io/" />
 
-    <meta property="og:title" content="Jimmy — Portfolio" />
+    <meta property="og:title" content="Jimmy — 作品集" />
     <meta
       property="og:description"
-      content="Selected product, UI/UX and digital experience work."
+      content="Jimmy 精選的產品、UI/UX 與數位體驗設計作品。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://yugym.github.io/" />
-    <meta property="og:site_name" content="Jimmy Huang— Portfolio" />
+    <meta property="og:site_name" content="Jimmy Huang — Portfolio" />
     <meta property="og:locale" content="zh_TW" />
     <meta property="og:image" content="https://yugym.github.io/og-image.png" />
     <meta property="og:image:secure_url" content="https://yugym.github.io/og-image.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Jimmy UI/UX design portfolio preview" />
+    <meta property="og:image:alt" content="Jimmy UI/UX 設計作品集預覽" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Jimmy — Portfolio" />
+    <meta name="twitter:title" content="Jimmy — 作品集" />
     <meta
       name="twitter:description"
-      content="Jimmy Huang — UI/UX Designer crafting thoughtful, intuitive digital experiences."
+      content="Jimmy 精選的產品、UI/UX 與數位體驗設計作品。"
     />
     <meta name="twitter:image" content="https://yugym.github.io/og-image.png" />
-    <meta name="twitter:image:alt" content="Jimmy UI/UX design portfolio preview" />
+    <meta name="twitter:image:alt" content="Jimmy UI/UX 設計作品集預覽" />
 
-    <title>Jimmy — Portfolio</title>
+    <title>Jimmy — 作品集</title>
     <link rel="icon" href="favicon.ico" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -63,31 +78,40 @@
   </head>
 
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content" data-i18n="skipLink">跳至主要內容</a>
     <div class="scroll-progress" aria-hidden="true"></div>
 
     <header class="site-header" id="site-header">
-      <a class="brand" href="#home" aria-label="Jimmy, back to home">
+      <a class="brand" href="#home" aria-label="Jimmy，返回首頁" data-i18n-aria="brandLabel">
         <img class="brand-mark" src="logo.png" alt="" aria-hidden="true" />
         <span>Jimmy</span>
       </a>
 
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-label="Open navigation"
-        aria-expanded="false"
-        aria-controls="primary-navigation"
-      >
-        <i class="ph ph-list" aria-hidden="true"></i>
-      </button>
+      <div class="header-actions">
+        <nav class="site-nav" id="primary-navigation" aria-label="主要導覽" data-i18n-aria="primaryNavigation">
+          <a class="nav-link is-active" href="#home" data-i18n="navHome">首頁</a>
+          <a class="nav-link" href="#about-work" data-i18n="navWork">關於與作品</a>
+          <a class="nav-link" href="#experience" data-i18n="navExperience">經歷</a>
+          <a class="nav-link" href="#contact" data-i18n="navContact">聯絡</a>
+        </nav>
 
-      <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation">
-        <a class="nav-link is-active" href="#home">Home</a>
-        <a class="nav-link" href="#about-work">About &amp; Work</a>
-        <a class="nav-link" href="#experience">Experience</a>
-        <a class="nav-link" href="#contact">Contact</a>
-      </nav>
+        <div class="preference-controls" aria-label="顯示設定" data-i18n-aria="displaySettings">
+          <button class="preference-button theme-toggle" type="button" aria-label="切換至深色模式">
+            <i class="ph ph-moon" aria-hidden="true"></i>
+          </button>
+          <button class="preference-button language-toggle" type="button" aria-label="Switch to English">EN</button>
+        </div>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="開啟導覽選單"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <i class="ph ph-list" aria-hidden="true"></i>
+        </button>
+      </div>
     </header>
 
     <main id="main-content">
@@ -98,42 +122,42 @@
         <div class="hero-content">
           <p class="eyebrow reveal">UI/UX · Product Design · Digital Experience</p>
           <h1 class="hero-title" id="hero-title">
-            <span class="title-line"><span>Jimmy Hunag</span></span>
-            <span class="title-line"><span>UIUX Designer</span></span>
+            <span class="title-line"><span>Jimmy Huang</span></span>
+            <span class="title-line"><span>UI/UX Designer</span></span>
           </h1>
-          <p class="hero-intro reveal">
-            我是 Jimmy，UIUX Designer，專注於將複雜的需求轉化為清楚、直覺且具有商業價值的數位體驗。
+          <p class="hero-intro reveal" data-i18n="heroIntro">
+            我是 Jimmy，UI/UX Designer，專注於將複雜的需求轉化為清楚、直覺且具有商業價值的數位體驗。
             從策略、使用者流程到高擬真介面，打造能被理解，也能被使用的設計。
           </p>
           <div class="hero-actions reveal">
             <a class="button button-dark" href="#about-work">
-              查看作品
+              <span data-i18n="viewWork">查看作品</span>
               <i class="ph ph-arrow-down-right" aria-hidden="true"></i>
             </a>
             <a class="text-link" href="#contact">
-              我要合作 
+              <span data-i18n="workTogether">合作洽詢</span>
               <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
             </a>
           </div>
         </div>
 
-        <div class="hero-meta reveal" aria-label="Professional highlights">
+        <div class="hero-meta reveal" aria-label="專業亮點" data-i18n-aria="professionalHighlights">
           <div class="stat">
             <span class="stat-value">01</span>
-            <span class="stat-label">2+ Years<br />UI/UX design experience</span>
+            <span class="stat-label" data-i18n-html="statExperience">2+ 年<br />UI/UX 設計經驗</span>
           </div>
           <div class="stat">
             <span class="stat-value">02</span>
-            <span class="stat-label">Web · iOS · Android<br />Cross-platform product design</span>
+            <span class="stat-label" data-i18n-html="statPlatforms">Web · iOS · Android<br />跨平台產品設計</span>
           </div>
           <div class="stat">
             <span class="stat-value">03</span>
-            <span class="stat-label">0 → 1 & Optimization<br />From concept to iteration</span>
+            <span class="stat-label" data-i18n-html="statOptimization">0 → 1 &amp; Optimization<br />從概念到迭代優化</span>
           </div>
         </div>
 
-        <a class="scroll-cue" href="#about-work" aria-label="Scroll to About and Work">
-          <span>Scroll</span>
+        <a class="scroll-cue" href="#about-work" aria-label="捲動至關於與作品" data-i18n-aria="scrollToWork">
+          <span data-i18n="scroll">向下捲動</span>
           <i class="ph ph-arrow-down" aria-hidden="true"></i>
         </a>
       </section>
@@ -141,10 +165,10 @@
       <section class="about-work section" id="about-work" aria-labelledby="work-title">
         <div class="section-heading reveal">
           <div>
-            <p class="section-index">01 / About &amp; Work</p>
-            <h2 id="work-title">Projects</h2>
+            <p class="section-index" data-i18n="workIndex">01 / 關於與作品</p>
+            <h2 id="work-title" data-i18n="projectsTitle">精選專案</h2>
           </div>
-          <p class="section-copy">
+          <p class="section-copy" data-i18n="projectsCopy">
             我相信好的設計不只要好看，更需要解決正確的問題。以下為精選專案；每一個案例皆能點擊查看完整背景、方法與成果。
           </p>
         </div>
@@ -154,17 +178,17 @@
 
       <section class="profile section" aria-labelledby="profile-title">
         <div class="profile-intro reveal">
-          <p class="section-index">02 / Profile</p>
-          <h2 id="profile-title">A designer who connects people, product and possibility.</h2>
+          <p class="section-index" data-i18n="profileIndex">02 / 個人簡介</p>
+          <h2 id="profile-title" data-i18n="profileTitle">連結人、產品與可能性的設計師。</h2>
         </div>
         <div class="profile-details reveal">
-          <p>
+          <p data-i18n="profileCopy">
             我以研究與系統思考找出真正的問題，再用原型與視覺設計把想法變成可驗證的體驗。習慣跨職能協作，也重視每一個微互動帶來的感受。
           </p>
           <div class="capabilities">
             <div>
-              <span class="capability-label">Capabilities</span>
-              <ul class="capability-list" aria-label="Design capabilities">
+              <span class="capability-label" data-i18n="capabilitiesTitle">專業能力</span>
+              <ul class="capability-list" aria-label="設計專業能力" data-i18n-aria="designCapabilities">
                 <li>UI/UX Design</li>
                 <li>UX Research</li>
                 <li>Personas</li>
@@ -176,8 +200,8 @@
               </ul>
             </div>
             <div>
-              <span class="capability-label">Tools</span>
-              <ul class="tool-icons" aria-label="Design and development tools">
+              <span class="capability-label" data-i18n="toolsTitle">工具</span>
+              <ul class="tool-icons" aria-label="設計與開發工具" data-i18n-aria="designTools">
                 <li class="tool-icon" role="img" aria-label="Figma" title="Figma">
                   <img src="https://api.iconify.design/logos/figma.svg" alt="" loading="lazy" />
                 </li>
@@ -217,25 +241,25 @@
       <section class="experience section" id="experience" aria-labelledby="experience-title">
         <div class="section-heading reveal">
           <div>
-            <p class="section-index">03 / Experience</p>
-            <h2 id="experience-title">Work experience</h2>
+            <p class="section-index" data-i18n="experienceIndex">03 / 經歷</p>
+            <h2 id="experience-title" data-i18n="experienceTitle">工作經歷</h2>
           </div>
-          <p class="section-copy">
+          <p class="section-copy" data-i18n="experienceCopy">
             以 UI/UX 設計串起商業目標、使用者需求與開發落地，累積 Web、iOS 與 Android 跨平台產品經驗。
           </p>
         </div>
 
         <div class="experience-list">
           <article class="experience-item reveal">
-            <div class="experience-period">2025/06 — 現職</div>
+            <div class="experience-period" data-i18n="experienceCurrentPeriod">2025/06 — 現職</div>
             <div>
               <h3>**資訊有限公司</h3>
               <p class="experience-role">UI/UX Designer</p>
               <ul class="experience-highlights">
-                <li>多國語系市場設計，支援不同市場的產品體驗與介面需求。</li>
-                <li>執行 Design QA，並透過 Jira tracking 追蹤問題與驗收進度。</li>
-                <li>使用 After Effects 製作 GIF 入口動畫圖。</li>
-                <li>建置 Design Token 與 Component，建立可延伸的 Design System。</li>
+                <li data-i18n="experienceOneA">多國語系市場設計，支援不同市場的產品體驗與介面需求。</li>
+                <li data-i18n="experienceOneB">執行 Design QA，並透過 Jira tracking 追蹤問題與驗收進度。</li>
+                <li data-i18n="experienceOneC">使用 After Effects 製作 GIF 入口動畫圖。</li>
+                <li data-i18n="experienceOneD">建置 Design Token 與 Component，建立可延伸的 Design System。</li>
               </ul>
             </div>
           </article>
@@ -244,7 +268,7 @@
             <div>
               <h3>塔皮奧科技有限公司</h3>
               <p class="experience-role">UI/UX Designer</p>
-              <p>負責網站資訊架構、Sitemap 與流程規劃，並製作以下專案：</p>
+              <p data-i18n="experienceTwoCopy">負責網站資訊架構、Sitemap 與流程規劃，並製作以下專案：</p>
               <ul class="experience-highlights">
                 <li>恆春俊福德宮</li>
                 <li>花蓮普蓮慈善</li>
@@ -256,7 +280,7 @@
             <div>
               <h3>泰鑫軟體有限公司</h3>
               <p class="experience-role">UI/UX Designer</p>
-              <p>參與 Marble Gaming 遊戲專案，負責直播字卡設計，以及遊戲獲獎相關 UI 設計。</p>
+              <p data-i18n="experienceThreeCopy">參與 Marble Gaming 遊戲專案，負責直播字卡設計，以及遊戲獲獎相關 UI 設計。</p>
             </div>
           </article>
           <article class="experience-item reveal">
@@ -264,16 +288,16 @@
             <div>
               <h3>瓦吉科技股份有限公司</h3>
               <p class="experience-role">UI/UX Designer</p>
-              <p>參與多個網站專案的 Wireframe、會員專區與購物車流程優化：</p>
+              <p data-i18n="experienceFourCopy">參與多個網站專案的 Wireframe、會員專區與購物車流程優化：</p>
               <div class="experience-projects">
                 <a href="https://www.aisolutions.com.tw/" target="_blank" rel="noreferrer">
                   <span>宜國科技</span><span>aisolutions.com.tw ↗</span>
                 </a>
                 <a href="" target="_blank" rel="noreferrer">
-                  <span>客製小姐</span><span>none</span>
+                  <span>客製小姐</span><span data-i18n="unavailableLink">未提供連結</span>
                 </a>
                 <a href="https://muice.com.tw/" target="_blank" rel="noreferrer">
-                  <span>弘信生醫</span><span>none</span>
+                  <span>弘信生醫</span><span data-i18n="unavailableLink">未提供連結</span>
                 </a>
                 <a href="https://twamazing.com/" target="_blank" rel="noreferrer">
                   <span>好創整合行銷</span><span>twamazing.com ↗</span>
@@ -286,10 +310,10 @@
 
       <section class="contact section" id="contact" aria-labelledby="contact-title">
         <canvas class="contact-particles" aria-hidden="true"></canvas>
-        <p class="section-index reveal">04 / Contact</p>
+        <p class="section-index reveal" data-i18n="contactIndex">04 / 聯絡</p>
         <div class="contact-main reveal">
-          <h2 id="contact-title" aria-label="Have a project in mind?">
-            <span class="typing-text" aria-hidden="true">Have a project in mind?</span><span class="typing-cursor" aria-hidden="true">|</span>
+          <h2 id="contact-title" aria-label="有合作想法嗎？" data-i18n-aria="contactTitle">
+            <span class="typing-text" aria-hidden="true">有合作想法嗎？</span><span class="typing-cursor" aria-hidden="true">|</span>
           </h2>
           <a class="contact-link" href="mailto:qsceszwdax2@gmail.com">
             <span>qsceszwdax2@gmail.com</span>
@@ -297,13 +321,13 @@
           </a>
         </div>
         <div class="contact-footer reveal">
-          <p>目前位於台灣，歡迎交流與合作</p>
+          <p data-i18n="contactLocation">目前位於台灣，歡迎交流與合作</p>
           <div class="social-links">
-            <a href="https://www.behance.net/e4ce750b" target="_blank" rel="noreferrer" aria-label="Behance portfolio">
+            <a href="https://www.behance.net/e4ce750b" target="_blank" rel="noreferrer" aria-label="Behance 作品集" data-i18n-aria="behanceLabel">
               <i class="ph ph-behance-logo" aria-hidden="true"></i>
               Behance
             </a>
-            <a href="mailto:qsceszwdax2@gmail.com" aria-label="Send email">
+            <a href="mailto:qsceszwdax2@gmail.com" aria-label="寄送電子郵件" data-i18n-aria="emailLabel">
               <i class="ph ph-envelope-simple" aria-hidden="true"></i>
               Email
             </a>
@@ -313,13 +337,13 @@
     </main>
 
     <footer class="site-footer">
-      <p>© <span id="current-year"></span> Jimmy. All rights reserved.</p>
-      <a href="#home">Back to top <i class="ph ph-arrow-up" aria-hidden="true"></i></a>
+      <p>© <span id="current-year"></span> Jimmy. <span data-i18n="rightsReserved">保留所有權利。</span></p>
+      <a href="#home"><span data-i18n="backToTop">返回頂端</span> <i class="ph ph-arrow-up" aria-hidden="true"></i></a>
     </footer>
 
     <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
       <div class="dialog-shell">
-        <button class="dialog-close" type="button" aria-label="Close project details">
+        <button class="dialog-close" type="button" aria-label="關閉專案詳情" data-i18n-aria="closeProject">
           <i class="ph ph-x" aria-hidden="true"></i>
         </button>
         <div class="dialog-content">
@@ -333,23 +357,24 @@
           <div class="dialog-media" id="dialog-media"></div>
           <div class="dialog-meta" id="dialog-meta"></div>
           <div class="case-section">
-            <h3>Challenge</h3>
+            <h3 data-i18n="challenge">挑戰</h3>
             <p id="dialog-challenge"></p>
           </div>
           <div class="case-section">
-            <h3>Approach</h3>
+            <h3 data-i18n="approach">方法</h3>
             <p id="dialog-approach"></p>
           </div>
           <div class="case-section">
-            <h3>Outcome</h3>
+            <h3 data-i18n="outcome">成果</h3>
             <p id="dialog-outcome"></p>
           </div>
           <section class="dialog-related-projects" aria-labelledby="dialog-related-title">
-            <h3 id="dialog-related-title">其他專案</h3>
+            <h3 id="dialog-related-title" data-i18n="relatedProjects">其他專案</h3>
             <div class="dialog-related-grid" id="dialog-related"></div>
           </section>
           <button class="button button-dark dialog-done" type="button">
-             <i class="ph ph-arrow-left" aria-hidden="true">回上一頁</i>
+            <i class="ph ph-arrow-left" aria-hidden="true"></i>
+            <span data-i18n="back">回上一頁</span>
           </button>
         </div>
       </div>
