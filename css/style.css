@@ -1267,20 +1267,15 @@ button {
   object-fit: contain;
 }
 
-.project-dialog[data-project-id="02"] .dialog-media-item {
-  background: #fff;
-  box-shadow: 0 1px 2.5px rgba(0, 0, 0, 0.15);
+.project-dialog[data-project-id="01"] .dialog-media {
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.project-dialog[data-project-id="03"] .dialog-media {
+.project-dialog[data-project-id="02"] .dialog-media {
   grid-template-columns: minmax(0, 1fr);
 }
 
 .project-dialog[data-project-id="04"] .dialog-media {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.project-dialog[data-project-id="06"] .dialog-media {
   grid-template-columns: minmax(0, 1fr);
 }
 

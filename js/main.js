@@ -183,139 +183,6 @@ function localizedTags(project) {
 const projects = [
   {
     id: "01",
-    title: "妖しの湯物語",
-    filter: "visual",
-    color: "#1b1017",
-    tags: ["# ChatGPT", "# Figma Motion"],
-    summary: {
-      zh: "此為 Slots 老虎機介面設計，採用日式溫泉與妖怪文化作為視覺主題，結合角色、符號與入場動態，營造鮮明且帶有奇幻氛圍的遊戲體驗。",
-      en: "A Slots interface inspired by Japanese hot springs and yōkai culture. Characters, symbols, and entry animations come together to create a vivid game experience with a distinctive fantasy atmosphere."
-    },
-    thumbnail: {
-      src: "assets/projects/ayashi-no-yu/cover-card.jpg",
-      width: 960,
-      height: 720
-    },
-    media: [
-      {
-        type: "image",
-        src: "assets/projects/ayashi-no-yu/component.jpg",
-        width: 1600,
-        height: 878,
-        alt: "妖しの湯物語遊戲元件與角色設計"
-      },
-      {
-        type: "image",
-        src: "assets/projects/ayashi-no-yu/player-entry.jpg",
-        width: 1600,
-        height: 900,
-        alt: "妖しの湯物語玩家入場動態畫面"
-      },
-      {
-        type: "video",
-        src: "assets/projects/ayashi-no-yu/player-entry.webm",
-        poster: "assets/projects/ayashi-no-yu/player-entry.jpg",
-        width: 1920,
-        height: 1080,
-        label: "妖しの湯物語玩家入場動畫"
-      }
-    ]
-  },
-  {
-    id: "02",
-    title: "Mini Game - Monster Game",
-    filter: "visual",
-    color: "#f2c62d",
-    tags: ["#ChatGPT", "#Figma", "#Sprite sheet"],
-    summary: {
-      zh: "此專案為以可愛 IP 角色為核心的小遊戲設計，透過每日登入即可領取免費遊玩機會的機制，提高玩家回訪與參與意願，並以輕量、有趣的互動體驗帶動網站曝光與新玩家導入。",
-      en: "A mini-game centered on a charming IP character. Daily free-play rewards encourage return visits and participation, while the lightweight interactions increase site exposure and attract new players."
-    },
-    thumbnail: {
-      src: "assets/projects/monster-game/iphone-mockup.webp",
-      width: 1672,
-      height: 941
-    },
-    media: [
-      {
-        type: "image",
-        src: "assets/projects/monster-game/iphone-mockup.webp",
-        width: 1672,
-        height: 941,
-        alt: "Monster Game 手機應用程式圖示情境"
-      },
-      {
-        type: "image",
-        src: "assets/projects/monster-game/monster-game-logo.gif",
-        width: 500,
-        height: 500,
-        alt: "Mini Game - Monster Game 專案標誌",
-        fit: "contain"
-      },
-      {
-        type: "image",
-        src: "assets/projects/monster-game/game-board.jpg",
-        width: 1600,
-        height: 768,
-        alt: "Monster Game 遊戲主畫面"
-      },
-      {
-        type: "image",
-        src: "assets/projects/monster-game/rules.jpg",
-        width: 1600,
-        height: 768,
-        alt: "Monster Game 遊戲規則視窗"
-      },
-      {
-        type: "image",
-        src: "assets/projects/monster-game/lost.jpg",
-        width: 1600,
-        height: 768,
-        alt: "Monster Game 遊戲失敗狀態"
-      },
-      {
-        type: "image",
-        src: "assets/projects/monster-game/win.jpg",
-        width: 1600,
-        height: 768,
-        alt: "Monster Game 遊戲獲勝狀態"
-      },
-      {
-        type: "image",
-        src: "assets/projects/monster-game/character-sprite-sheet.png",
-        width: 876,
-        height: 1200,
-        alt: "Monster Game 角色動作 Sprite Sheet",
-        fit: "contain"
-      },
-      {
-        type: "image",
-        src: "assets/projects/monster-game/ui-sprite-sheet.png",
-        width: 1200,
-        height: 1200,
-        alt: "Monster Game 介面元件 Sprite Sheet",
-        fit: "contain"
-      },
-      {
-        type: "image",
-        src: "assets/projects/monster-game/environment-kit.webp",
-        width: 1549,
-        height: 1024,
-        alt: "Monster Game 場景元件設計",
-        fit: "contain"
-      },
-      {
-        type: "image",
-        src: "assets/projects/monster-game/follow-me.gif",
-        width: 800,
-        height: 450,
-        alt: "Monster Game Follow Me 角色動態設計",
-        fit: "contain"
-      }
-    ]
-  },
-  {
-    id: "03",
     title: "Casino Platform UI/UX Design",
     category: "UI/UX Design",
     filter: "uiux",
@@ -397,7 +264,7 @@ const projects = [
     ]
   },
   {
-    id: "04",
+    id: "02",
     title: "宜國科技",
     category: "UI/UX Design",
     filter: "uiux",
@@ -444,7 +311,7 @@ const projects = [
     ]
   },
   {
-    id: "05",
+    id: "03",
     title: "三創生活APP",
     category: "UI/UX Design",
     filter: "uiux",
@@ -554,7 +421,7 @@ const projects = [
     ]
   },
   {
-    id: "06",
+    id: "04",
     title: "恆春俊福德宮",
     category: "UI/UX Design",
     filter: "uiux",
