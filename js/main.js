@@ -269,10 +269,10 @@ const projects = [
     category: "UI/UX Design",
     filter: "uiux",
     color: "#1737c8",
-    tags: ["#Figma", "#Sitemap"],
+    tags: ["#UIUX", "#InformationArchitecture", "#ResponsiveUX", "#Wireframe"],
     summary: {
-      zh: "專案設計 Sitemap、Wireframe 產出。",
-      en: "Delivered the project's Sitemap and Wireframes."
+      zh: "重新整理複雜產品分類，建立更容易理解與瀏覽的產品資訊架構。",
+      en: "Restructuring complex product categories into an information architecture that is easier to understand and navigate."
     },
     website: {
       url: "https://www.aisolutions.com.tw/",
@@ -308,7 +308,128 @@ const projects = [
         height: 900,
         alt: "宜國科技網站 Home Page"
       }
-    ]
+    ],
+    caseStudy: {
+      meta: [
+        { label: "Project Type", value: "Corporate Website / Product Catalog" },
+        { label: "Role", value: "UI/UX Designer" },
+        { label: "Platform", value: "Desktop / Mobile Web" },
+        { label: "Scope", value: "IA / Sitemap / Navigation / Wireframe" },
+        { label: "Pages", value: { zh: "約 20 Pages", en: "Approx. 20 pages" } }
+      ],
+      overview: {
+        title: "Project Overview",
+        paragraphs: [
+          {
+            zh: "宜國科技官網包含大量產品與多層級產品分類。原始需求並不是單純重新製作視覺，而是需要重新整理網站資訊架構，使使用者可以在大量產品內容中更容易理解分類關係並找到需要的產品。",
+            en: "The YiGuo Technology website contains a large catalog with multiple levels of product categories. The brief went beyond a visual redesign: the information architecture needed to be restructured so users could understand category relationships and locate products more easily."
+          },
+          {
+            zh: "我在此專案主要負責前期的 Information Architecture、Sitemap、Navigation 與 Wireframe 規劃，並依照 Desktop 與 Mobile 不同的操作特性重新設計產品瀏覽方式。",
+            en: "I led the early-stage information architecture, sitemap, navigation, and wireframe planning, redesigning product discovery around the different interaction patterns of desktop and mobile."
+          }
+        ]
+      },
+      challenge: {
+        title: "The Challenge",
+        statement: {
+          zh: "大量產品不是最大的問題，真正的問題是使用者如何知道「自己現在在哪一層分類」。",
+          en: "The number of products was not the core problem. The real challenge was helping users understand which category level they were currently viewing."
+        },
+        description: {
+          zh: "產品項目數量多，且存在多層級分類。如果只將所有產品直接排列在頁面中，使用者很容易失去目前所在的分類脈絡，也增加尋找特定產品的成本。",
+          en: "With a large catalog and deeply nested categories, displaying every product at once would make users lose their sense of context and increase the effort required to find a specific item."
+        },
+        items: {
+          zh: ["大量產品資訊", "多層級 Category", "Desktop 與 Mobile 不同的操作方式", "使用者在瀏覽過程中的位置感", "在不增加過多 UI 複雜度的情況下保留分類脈絡"],
+          en: ["A large volume of product information", "Multi-level categories", "Different desktop and mobile interaction patterns", "A clear sense of location while browsing", "Preserving context without adding excessive UI complexity"]
+        }
+      },
+      role: {
+        title: "My Role",
+        description: {
+          zh: "我主要負責將業主提供的內容與產品資料重新整理成可執行的網站架構，並將資訊層級轉化為 Sitemap 與 Wireframe。",
+          en: "I reorganized the client's content and product data into an actionable website structure, then translated the hierarchy into a sitemap and wireframes."
+        },
+        items: {
+          zh: ["分析產品內容與分類關係", "規劃網站 Information Architecture", "建立 Sitemap", "設計產品 Navigation", "規劃 Desktop / Mobile 不同的操作方式", "製作約 20 個頁面的 Wireframe", "與團隊確認網站架構與頁面內容"],
+          en: ["Analyze product content and category relationships", "Plan the website information architecture", "Create the sitemap", "Design product navigation", "Plan distinct desktop and mobile interactions", "Produce wireframes for approximately 20 pages", "Align the site structure and page content with the team"]
+        }
+      },
+      informationArchitecture: {
+        title: "Information Architecture",
+        description: {
+          zh: "在進入介面設計之前，我先重新整理網站的主要內容與產品分類，並建立 Sitemap，確認使用者從首頁進入不同產品分類時的整體路徑。Sitemap 不只是列出頁面，也用來定義主要與次層資訊、產品分類的父子關係、頁面之間的導向，以及應集中管理以避免重複的內容。",
+          en: "Before designing the interface, I reorganized the primary content and product categories, then created a sitemap to validate the paths from the homepage into each category. It defined primary and secondary information, parent-child relationships, cross-page routes, and content that should be centralized to avoid duplication."
+        },
+        image: "assets/projects/ai-solutions/01-sitemap.jpg",
+        alt: { zh: "宜國科技網站 Sitemap", en: "YiGuo Technology website sitemap" },
+        caption: {
+          zh: "先定義資訊層級，再進入 Wireframe，避免後期因內容結構不清而反覆修改介面。",
+          en: "Define the information hierarchy before wireframing to prevent repeated interface revisions caused by an unclear content structure."
+        }
+      },
+      decisions: [
+        {
+          eyebrow: "Desktop Navigation",
+          title: { zh: "保留分類脈絡的階層式 Navigation", en: "Hierarchical navigation that preserves category context" },
+          problem: {
+            zh: "一次展開所有產品分類會讓 Navigation 過於龐大；只顯示第一層，使用者又難以預覽下一層內容。",
+            en: "Expanding every category at once would create an oversized navigation, while showing only the first level would hide what users could find next."
+          },
+          solution: {
+            zh: "採用階層式 Hover Menu。使用者 Hover 第一層 Category 時，依序展開下一層分類，不需離開目前頁面就能持續查看產品結構。",
+            en: "A hierarchical hover menu reveals each subsequent category level, allowing users to explore the product structure without leaving the current page."
+          },
+          benefits: {
+            zh: ["快速理解產品的父子分類", "保留目前瀏覽位置的 Context", "減少反覆進出頁面", "在大量產品中逐步縮小範圍"],
+            en: ["Understand parent-child category relationships", "Preserve the current browsing context", "Reduce repeated page changes", "Narrow a large catalog progressively"]
+          }
+        },
+        {
+          eyebrow: "Mobile Navigation",
+          title: { zh: "重新設計 Interaction，而不是把 Desktop 縮小", en: "Redesign the interaction instead of shrinking desktop" },
+          problem: {
+            zh: "Desktop 的 Hover Interaction 無法直接套用到觸控裝置，照搬也會讓小螢幕同時承載過多資訊。",
+            en: "Desktop hover interactions do not translate to touch, and copying the same structure would overload a small screen."
+          },
+          solution: {
+            zh: "改成逐層點擊展開的 Menu Flow。使用者先選擇第一層分類，再進入下一層，使每個畫面只呈現當下決策需要的資訊。",
+            en: "A progressive, tap-based menu flow lets users select the first category before moving deeper, so each screen presents only the information needed for the current decision."
+          },
+          principle: "Responsive Design ≠ Scaling Down"
+        }
+      ],
+      wireframe: {
+        title: "Wireframe",
+        description: {
+          zh: "確認 Sitemap 與主要 Navigation 後，我將內容架構轉化為 Wireframe，並完成約 20 個頁面的規劃。這個階段主要確認 Content Priority、Layout Hierarchy、Product Category、Navigation、CTA Placement、Form Structure，以及 Desktop / Mobile Layout。",
+          en: "After confirming the sitemap and primary navigation, I translated the content structure into wireframes for approximately 20 pages. This phase validated content priority, layout hierarchy, product categories, navigation, CTA placement, form structure, and desktop/mobile layouts."
+        },
+        image: "assets/projects/ai-solutions/02-wireframe.jpg",
+        alt: { zh: "宜國科技網站 Desktop Wireframe", en: "YiGuo Technology desktop wireframe" }
+      },
+      result: {
+        title: { zh: "從結構走向介面", en: "From structure to interface" },
+        description: {
+          zh: "清楚的資訊層級與 Wireframe，讓後續視覺設計能建立在一致的內容邏輯上。",
+          en: "A clear information hierarchy and wireframe foundation gave the subsequent visual design a consistent content logic."
+        },
+        image: "assets/projects/ai-solutions/03-home.jpg",
+        alt: { zh: "宜國科技網站首頁成果", en: "YiGuo Technology homepage result" }
+      },
+      learning: {
+        title: "What I Learned",
+        description: {
+          zh: "這個專案讓我更明確理解：當產品或內容數量變多時，UI 本身並不是第一個需要解決的問題。如果資訊架構與分類邏輯沒有先被整理，再漂亮的畫面仍然可能讓使用者難以找到需要的內容。",
+          en: "This project reinforced that when products or content multiply, the UI itself is not the first problem to solve. Without a clear information architecture and category logic, even a polished interface can leave users unable to find what they need."
+        },
+        items: {
+          zh: ["資訊層級是否清楚", "使用者是否知道目前所在位置", "Desktop / Mobile 是否需要不同 Interaction", "是否能減少一次呈現過多資訊"],
+          en: ["Is the information hierarchy clear?", "Do users know where they are?", "Do desktop and mobile require different interactions?", "Can the interface avoid presenting too much at once?"]
+        }
+      }
+    }
   },
   {
     id: "03",
@@ -453,6 +574,7 @@ const dialog = document.querySelector("#project-dialog");
 const closeButton = dialog.querySelector(".dialog-close");
 const doneButton = dialog.querySelector(".dialog-done");
 const dialogMedia = dialog.querySelector("#dialog-media");
+const dialogCaseStudy = dialog.querySelector("#dialog-case-study");
 const dialogRelated = dialog.querySelector("#dialog-related");
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".site-nav");
@@ -553,6 +675,64 @@ function renderProjectMediaItem(item, index, project) {
   `;
 }
 
+function renderLocalizedList(items, className = "case-study-list") {
+  const list = localizedValue(items);
+  return `<ul class="${className}">${list.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+}
+
+function renderYiGuoCaseStudy(project) {
+  const study = project.caseStudy;
+  if (!study) return "";
+
+  const meta = study.meta.map((item) => `
+    <div><span>${item.label}</span><strong>${localizedValue(item.value)}</strong></div>
+  `).join("");
+  const overview = study.overview.paragraphs.map((paragraph) => `<p>${localizedValue(paragraph)}</p>`).join("");
+  const decisions = study.decisions.map((decision) => `
+    <article class="ux-decision">
+      <p class="case-study-eyebrow">${decision.eyebrow}</p>
+      <h4>${localizedValue(decision.title)}</h4>
+      <div class="ux-decision-copy">
+        <div><span>Problem</span><p>${localizedValue(decision.problem)}</p></div>
+        <div><span>Solution</span><p>${localizedValue(decision.solution)}</p></div>
+      </div>
+      ${decision.benefits ? renderLocalizedList(decision.benefits, "decision-benefits") : ""}
+      ${decision.principle ? `<p class="responsive-principle">${decision.principle}</p>` : ""}
+    </article>
+  `).join("");
+
+  return `
+    <section class="case-study-meta" aria-label="Project details">${meta}</section>
+    <section class="case-study-section case-study-overview">
+      <p class="case-study-index">01</p><div><h3>${study.overview.title}</h3>${overview}</div>
+    </section>
+    <section class="case-study-section case-study-challenge">
+      <p class="case-study-index">02</p><div><h3>${study.challenge.title}</h3><blockquote>${localizedValue(study.challenge.statement)}</blockquote><p>${localizedValue(study.challenge.description)}</p>${renderLocalizedList(study.challenge.items)}</div>
+    </section>
+    <section class="case-study-section">
+      <p class="case-study-index">03</p><div><h3>${study.role.title}</h3><p>${localizedValue(study.role.description)}</p><h4 class="case-study-subtitle">Responsibilities</h4>${renderLocalizedList(study.role.items, "responsibility-list")}</div>
+    </section>
+    <section class="case-study-section case-study-visual-section">
+      <p class="case-study-index">04</p><div><h3>${study.informationArchitecture.title}</h3><p>${localizedValue(study.informationArchitecture.description)}</p></div>
+      <figure><img src="${study.informationArchitecture.image}" alt="${localizedValue(study.informationArchitecture.alt)}" width="1600" height="900" loading="lazy" decoding="async"><figcaption>${localizedValue(study.informationArchitecture.caption)}</figcaption></figure>
+    </section>
+    <section class="case-study-section case-study-decisions">
+      <p class="case-study-index">05</p><div><h3>Key UX Decisions</h3><div class="ux-decision-grid">${decisions}</div></div>
+    </section>
+    <section class="case-study-section case-study-visual-section">
+      <p class="case-study-index">06</p><div><h3>${study.wireframe.title}</h3><p>${localizedValue(study.wireframe.description)}</p></div>
+      <figure><img src="${study.wireframe.image}" alt="${localizedValue(study.wireframe.alt)}" width="1600" height="1200" loading="lazy" decoding="async"></figure>
+    </section>
+    <section class="case-study-section case-study-visual-section case-study-result">
+      <p class="case-study-index">07</p><div><h3>${localizedValue(study.result.title)}</h3><p>${localizedValue(study.result.description)}</p></div>
+      <figure><img src="${study.result.image}" alt="${localizedValue(study.result.alt)}" width="1600" height="900" loading="lazy" decoding="async"></figure>
+    </section>
+    <section class="case-study-section case-study-learning">
+      <p class="case-study-index">08</p><div><h3>${study.learning.title}</h3><p>${localizedValue(study.learning.description)}</p>${renderLocalizedList(study.learning.items, "learning-list")}</div>
+    </section>
+  `;
+}
+
 function getRelatedProjects(projectId) {
   const currentIndex = projects.findIndex((project) => project.id === projectId);
   const offsets = [-1, 1, 2];
@@ -591,11 +771,13 @@ function openProject(projectId, trigger) {
   if (!project) return;
 
   const isDialogOpen = dialog.open;
-  const isMediaProject = Array.isArray(project.media);
+  const isCaseStudy = Boolean(project.caseStudy);
+  const isMediaProject = Array.isArray(project.media) && !isCaseStudy;
   if (!isDialogOpen) lastProjectTrigger = trigger;
   dialog.querySelectorAll("video").forEach((video) => video.pause());
   dialog.dataset.projectId = project.id;
   dialog.classList.toggle("is-media-project", isMediaProject);
+  dialog.classList.toggle("is-case-study", isCaseStudy);
   document.querySelector("#dialog-kicker").textContent = project.tags
     ? localizedTags(project).join("  ")
     : `${project.category} · ${project.year}`;
@@ -612,6 +794,7 @@ function openProject(projectId, trigger) {
   dialogMedia.innerHTML = isMediaProject
     ? project.media.map((item, index) => renderProjectMediaItem(item, index, project)).join("")
     : "";
+  dialogCaseStudy.innerHTML = isCaseStudy ? renderYiGuoCaseStudy(project) : "";
 
   document.querySelector("#dialog-meta").innerHTML = isMediaProject ? "" : `
     <div><span>${translate("role")}</span><strong>${localizedValue(project.role)}</strong></div>
@@ -666,6 +849,7 @@ dialog.addEventListener("close", () => {
   dialog.classList.remove("is-closing");
   dialog.querySelectorAll("video").forEach((video) => video.pause());
   dialogMedia.replaceChildren();
+  dialogCaseStudy.replaceChildren();
   unlockPageScroll();
   lastProjectTrigger?.focus();
 });
