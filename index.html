@@ -59,8 +59,8 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"
     />
-    <link rel="stylesheet" href="css/style.css" />
-    <script src="js/main.js" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=editorial-2" />
+    <script src="js/main.js?v=editorial-2" defer></script>
   </head>
 
   <body>
@@ -106,10 +106,10 @@
         </div>
 
         <nav class="hero-links" aria-label="作品集導覽" data-i18n-aria="portfolioNavigation">
-          <a href="#about-work"><span aria-hidden="true">↗</span><span data-i18n="viewWork">查看作品</span></a>
-          <a href="#profile"><span aria-hidden="true">↗</span><span data-i18n="profileNavigation">個人簡介</span></a>
-          <a href="#experience"><span aria-hidden="true">↗</span><span data-i18n="navExperience">經歷</span></a>
-          <a href="#contact"><span aria-hidden="true">↗</span><span data-i18n="workTogether">合作洽詢</span></a>
+          <a href="#about-work"><span class="hero-link-arrow" aria-hidden="true"><span>↗</span></span><span data-i18n="viewWork">查看作品</span></a>
+          <a href="#profile"><span class="hero-link-arrow" aria-hidden="true"><span>↗</span></span><span data-i18n="profileNavigation">個人簡介</span></a>
+          <a href="#experience"><span class="hero-link-arrow" aria-hidden="true"><span>↗</span></span><span data-i18n="navExperience">經歷</span></a>
+          <a href="#contact"><span class="hero-link-arrow" aria-hidden="true"><span>↗</span></span><span data-i18n="workTogether">合作洽詢</span></a>
         </nav>
       </section>
 
@@ -267,12 +267,9 @@
       </section>
 
       <section class="contact section" id="contact" aria-labelledby="contact-title">
-        <canvas class="contact-particles" aria-hidden="true"></canvas>
         <p class="section-index reveal" data-i18n="contactIndex">04 / 聯絡</p>
         <div class="contact-main reveal">
-          <h2 id="contact-title" aria-label="有合作想法嗎？" data-i18n-aria="contactTitle">
-            <span class="typing-text" aria-hidden="true">有合作想法嗎？</span><span class="typing-cursor" aria-hidden="true">|</span>
-          </h2>
+          <h2 id="contact-title" data-i18n="contactTitle">有合作想法嗎？</h2>
           <a class="contact-link" href="mailto:qsceszwdax2@gmail.com">
             <span>qsceszwdax2@gmail.com</span>
             <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
@@ -305,13 +302,15 @@
           <i class="ph ph-x" aria-hidden="true"></i>
         </button>
         <div class="dialog-content">
-          <p class="dialog-kicker" id="dialog-kicker"></p>
-          <h2 id="dialog-title"></h2>
-          <p class="dialog-summary" id="dialog-summary"></p>
-          <a class="dialog-website" id="dialog-website" href="#" target="_blank" rel="noreferrer" hidden>
-            <span></span>
-            <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
-          </a>
+          <header class="dialog-heading">
+            <p class="dialog-kicker" id="dialog-kicker"></p>
+            <h2 id="dialog-title"></h2>
+            <p class="dialog-summary" id="dialog-summary"></p>
+            <a class="dialog-website" id="dialog-website" href="#" target="_blank" rel="noreferrer" hidden>
+              <span></span>
+              <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </header>
           <div class="dialog-media" id="dialog-media"></div>
           <div class="case-study" id="dialog-case-study"></div>
           <div class="dialog-meta" id="dialog-meta"></div>
