@@ -393,17 +393,61 @@ button {
 }
 
 .hero-links a {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.55em;
   min-height: 44px;
-  border-bottom: 1px solid currentColor;
+  border-bottom: 1px solid var(--ink);
   font-size: clamp(0.85rem, 1.5vw, 1.05rem);
   font-weight: 500;
+  transition: color 180ms ease;
 }
 
-.hero-links a:hover {
+.hero-links a::after {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  pointer-events: none;
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 320ms var(--ease-out);
+}
+
+.hero-links a > [aria-hidden="true"] {
+  transition: translate 280ms var(--ease-out);
+}
+
+.hero-links a:focus-visible {
   color: #005ccb;
+}
+
+.hero-links a:focus-visible::after {
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-links a:focus-visible > [aria-hidden="true"] {
+    translate: 5px -5px;
+  }
+}
+
+@media (hover: hover) {
+  .hero-links a:hover {
+    color: #005ccb;
+  }
+
+  .hero-links a:hover::after {
+    scale: 1;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-links a:hover > [aria-hidden="true"] {
+    translate: 5px -5px;
+  }
 }
 
 .profile-summary {
