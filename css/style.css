@@ -342,7 +342,7 @@ button {
   }
 
   .hero-title {
-    animation: cover-title-in 740ms var(--ease-out) 90ms both;
+    animation: cover-title-in 740ms var(--ease-out) 90ms backwards;
   }
 
   .hero-signature path {
@@ -360,7 +360,7 @@ button {
 
   .chapter-cover.is-visible .chapter-masthead,
   .project-dialog[open] .chapter-masthead {
-    animation: cover-title-in 800ms var(--ease-out) both;
+    animation: cover-title-in 800ms var(--ease-out) backwards;
   }
 
   .chapter-cover.is-visible .chapter-caption {
@@ -375,8 +375,8 @@ button {
 }
 
 @keyframes cover-title-in {
-  from { clip-path: inset(0 0 100%); translate: 0 0.28em; }
-  to { clip-path: inset(0); translate: 0 0; }
+  from { clip-path: inset(0 -0.25em 100%); translate: 0 0.28em; }
+  to { clip-path: inset(-0.25em); translate: 0 0; }
 }
 
 @keyframes cover-caption-in {
@@ -625,9 +625,9 @@ button {
   position: relative;
   display: grid;
   align-content: center;
-  gap: clamp(28px, 5vw, 76px);
-  min-height: min(65svh, 650px);
-  padding: clamp(44px, 7vw, 104px) clamp(26px, 8vw, 114px);
+  gap: clamp(22px, 3vw, 48px);
+  min-height: min(45svh, 460px);
+  padding: clamp(36px, 5vw, 72px) clamp(24px, 6vw, 88px);
   background: var(--chapter-glow), #e6e7e9;
   border-bottom: 1px solid var(--ink);
   isolation: isolate;
@@ -645,12 +645,17 @@ button {
 
 .chapter-masthead h2 {
   margin: 0;
-  max-width: 17ch;
-  font-size: clamp(3.6rem, 8.6vw, 9rem);
+  max-width: 24ch;
+  font-size: clamp(1.95rem, 5.4vw, 5.75rem);
   font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: -0.06em;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
   overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+:lang(zh) .chapter-masthead h2 {
+  letter-spacing: -0.025em;
 }
 
 .chapter-caption {
@@ -687,16 +692,28 @@ button {
 }
 
 .profile .chapter-masthead {
-  justify-self: end;
+  min-width: 0;
 }
 
 .profile .chapter-masthead h2 {
-  max-width: 15ch;
-  font-size: clamp(3rem, 6.9vw, 7rem);
+  max-width: 28ch;
+  font-size: clamp(1.75rem, 3.65vw, 3.5rem);
+}
+
+:lang(zh) .profile .chapter-masthead h2 {
+  max-width: 16em;
 }
 
 .profile .chapter-caption {
   justify-self: start;
+  width: min(100%, 54ch);
+}
+
+@media (min-width: 1000px) {
+  .profile .chapter-cover {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    align-items: end;
+  }
 }
 
 .experience .chapter-cover {
@@ -982,7 +999,7 @@ button {
   gap: clamp(16px, 2vw, 36px);
   padding: 10px 0 16px;
   border-bottom: 1px solid var(--ink);
-  font-size: clamp(1.2rem, 3.4vw, 3.55rem);
+  font-size: clamp(1.1rem, 2.6vw, 2.65rem);
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.055em;
@@ -1147,7 +1164,7 @@ button {
 .dialog-content {
   width: min(100%, 1040px);
   margin: 0 auto;
-  padding: clamp(70px, 10vw, 140px) var(--page-gutter);
+  padding: clamp(68px, 6vw, 96px) var(--page-gutter);
 }
 
 .dialog-heading {
@@ -1156,11 +1173,11 @@ button {
   flex-direction: column;
   justify-content: center;
   gap: clamp(14px, 2vw, 28px);
-  min-height: min(54svh, 560px);
+  min-height: min(36svh, 380px);
 }
 
-.dialog-heading h2 {
-  font-size: clamp(2.8rem, 6.8vw, 7rem);
+.chapter-cover.dialog-heading h2 {
+  font-size: clamp(1.9rem, 4.2vw, 4.5rem);
 }
 
 .dialog-summary {
@@ -1859,17 +1876,12 @@ button {
 
   .section { padding-bottom: 56px; }
   .chapter-cover {
-    min-height: 410px;
+    min-height: 0;
     padding: 36px 22px;
     gap: 26px;
   }
   .section > .chapter-cover {
     padding-inline: max(var(--content-edge), 24px);
-  }
-  .chapter-masthead h2,
-  .profile .chapter-masthead h2 {
-    font-size: clamp(2.55rem, 11vw, 4.4rem);
-    letter-spacing: -0.045em;
   }
   .profile-details {
     grid-template-columns: 1fr;
@@ -1895,7 +1907,7 @@ button {
     align-items: end;
     gap: 12px;
     padding-bottom: 24px;
-    font-size: clamp(1.25rem, 6vw, 2rem);
+    font-size: clamp(1.05rem, 4.8vw, 1.7rem);
     letter-spacing: -0.035em;
   }
   .contact-link span { overflow-wrap: anywhere; }
@@ -1904,7 +1916,6 @@ button {
   .social-links { flex-wrap: wrap; }
 
   .dialog-content { padding-top: 60px; padding-bottom: 72px; }
-  .dialog-heading { min-height: 340px; }
   .project-dialog.is-media-project .dialog-media { grid-template-columns: 1fr; }
   .dialog-meta { grid-template-columns: 1fr; }
   .case-section { grid-template-columns: 1fr; gap: 12px; }
