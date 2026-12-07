@@ -1,4 +1,3 @@
-const THEME_STORAGE_KEY = "jimmy-portfolio-theme";
 const LANGUAGE_STORAGE_KEY = "jimmy-portfolio-language";
 
 const translations = {
@@ -10,20 +9,15 @@ const translations = {
     skipLink: "跳至主要內容",
     brandLabel: "Jimmy，返回首頁",
     primaryNavigation: "主要導覽",
-    displaySettings: "顯示設定",
     navHome: "首頁",
     navWork: "關於與作品",
     navExperience: "經歷",
     navContact: "聯絡",
+    portfolioNavigation: "作品集導覽",
+    profileNavigation: "個人簡介",
     heroIntro: "我是 Jimmy，擁有 2 年以上 Web／Mobile UI/UX 產品設計經驗，擅長將模糊需求轉化為可執行的產品架構與介面規格。曾參與 B2B 數位平台從 0→1 的資訊架構、Design System、開發協作到 Design QA 上線流程。",
     viewWork: "查看作品",
     workTogether: "合作洽詢",
-    professionalHighlights: "專業亮點",
-    statExperience: "2+ 年<br />UI/UX 設計經驗",
-    statPlatforms: "Web · Mobile · B2B<br />跨裝置產品設計",
-    statOptimization: "0 → 1 &amp; Optimization<br />從概念到迭代優化",
-    scrollToWork: "捲動至關於與作品",
-    scroll: "向下捲動",
     workIndex: "01 / 關於與作品",
     projectsTitle: "精選專案",
     projectsCopy: "我相信好的設計不只要好看，更需要解決正確的問題。以下為精選專案；每一個案例皆能點擊查看完整背景、方法與成果。",
@@ -69,8 +63,6 @@ const translations = {
     back: "回上一頁",
     openNavigation: "開啟導覽選單",
     closeNavigation: "關閉導覽選單",
-    switchToDark: "切換至深色模式",
-    switchToLight: "切換至淺色模式",
     switchLanguage: "Switch to English",
     openCaseStudy: "開啟 {title} 專案詳情",
     viewProject: "查看專案 {title}",
@@ -87,20 +79,15 @@ const translations = {
     skipLink: "Skip to main content",
     brandLabel: "Jimmy, back to home",
     primaryNavigation: "Primary navigation",
-    displaySettings: "Display settings",
     navHome: "Home",
     navWork: "About & Work",
     navExperience: "Experience",
     navContact: "Contact",
+    portfolioNavigation: "Portfolio navigation",
+    profileNavigation: "About me",
     heroIntro: "I'm Jimmy, a UI/UX Designer with more than two years of Web and Mobile product design experience. I turn ambiguous requirements into actionable product structures and interface specifications, with hands-on experience taking a B2B platform from information architecture and design systems through development collaboration, Design QA, and launch.",
     viewWork: "View work",
     workTogether: "Work together",
-    professionalHighlights: "Professional highlights",
-    statExperience: "2+ Years<br />UI/UX design experience",
-    statPlatforms: "Web · Mobile · B2B<br />Cross-device product design",
-    statOptimization: "0 → 1 &amp; Optimization<br />From concept to iteration",
-    scrollToWork: "Scroll to About and Work",
-    scroll: "Scroll",
     workIndex: "01 / About & Work",
     projectsTitle: "Selected projects",
     projectsCopy: "I believe good design should do more than look good—it should solve the right problem. Explore these selected projects for the full context, process, and outcomes.",
@@ -146,8 +133,6 @@ const translations = {
     back: "Back",
     openNavigation: "Open navigation",
     closeNavigation: "Close navigation",
-    switchToDark: "Switch to dark mode",
-    switchToLight: "Switch to light mode",
     switchLanguage: "切換至繁體中文",
     openCaseStudy: "Open the {title} case study",
     viewProject: "View project {title}",
@@ -594,9 +579,7 @@ const dialogCaseStudy = dialog.querySelector("#dialog-case-study");
 const dialogRelated = dialog.querySelector("#dialog-related");
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".site-nav");
-const themeButton = document.querySelector(".theme-toggle");
 const languageButton = document.querySelector(".language-toggle");
-const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let lastProjectTrigger = null;
 let dialogCloseTimer = null;
@@ -870,20 +853,6 @@ dialog.addEventListener("close", () => {
   lastProjectTrigger?.focus();
 });
 
-function updateThemeControl(theme) {
-  const isDark = theme === "dark";
-  themeButton.setAttribute("aria-label", translate(isDark ? "switchToLight" : "switchToDark"));
-  themeButton.querySelector("i").className = isDark ? "ph ph-sun" : "ph ph-moon";
-}
-
-function applyTheme(theme, persist = true) {
-  const nextTheme = theme === "dark" ? "dark" : "light";
-  document.documentElement.dataset.theme = nextTheme;
-  themeColorMeta.content = nextTheme === "dark" ? "#262728" : "#f2eee5";
-  updateThemeControl(nextTheme);
-  if (persist) savePreference(THEME_STORAGE_KEY, nextTheme);
-}
-
 function applyLanguage(language, persist = true) {
   currentLanguage = language === "en" ? "en" : "zh";
   document.documentElement.lang = currentLanguage === "zh" ? "zh-Hant" : "en";
@@ -916,7 +885,6 @@ function applyLanguage(language, persist = true) {
   typingText.textContent = typingMessage;
   renderProjects();
   setMenuState(navigation.classList.contains("is-open"));
-  updateThemeControl(document.documentElement.dataset.theme);
 
   if (dialog.open && dialog.dataset.projectId) {
     openProject(dialog.dataset.projectId, lastProjectTrigger);
@@ -935,10 +903,6 @@ function setMenuState(isOpen) {
 
 menuButton.addEventListener("click", () => {
   setMenuState(!navigation.classList.contains("is-open"));
-});
-
-themeButton.addEventListener("click", () => {
-  applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 });
 
 languageButton.addEventListener("click", () => {
@@ -1162,11 +1126,6 @@ function updateScrollEffects() {
   document.querySelector(".scroll-progress").style.transform = `scaleX(${progress})`;
   siteHeader.classList.toggle("is-scrolled", scrollTop > 20);
   siteHeader.classList.toggle("is-contact", isHeaderOverContact);
-
-  if (!prefersReducedMotion.matches && scrollTop < window.innerHeight * 1.2) {
-    document.querySelector(".hero-orb-a").style.transform = `translate3d(0, ${scrollTop * 0.12}px, 0)`;
-    document.querySelector(".hero-orb-b").style.transform = `translate3d(0, ${scrollTop * -0.07}px, 0)`;
-  }
 }
 
 let scrollTicking = false;
@@ -1182,6 +1141,5 @@ window.addEventListener("scroll", () => {
 window.addEventListener("resize", updateScrollEffects, { passive: true });
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
-applyTheme(document.documentElement.dataset.theme, false);
 applyLanguage(currentLanguage, false);
 updateScrollEffects();
