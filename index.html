@@ -52,15 +52,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Oooh+Baby&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap"
       rel="stylesheet"
     />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"
     />
-    <link rel="stylesheet" href="css/style.css?v=editorial-2" />
-    <script src="js/main.js?v=editorial-2" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=editorial-3" />
+    <script src="js/main.js?v=editorial-3" defer></script>
   </head>
 
   <body>
@@ -102,7 +102,21 @@
         <div class="hero-masthead">
           <p class="hero-role">UI/UX Designer</p>
           <h1 class="hero-title" id="hero-title">Portfolio</h1>
-          <p class="hero-signature">Jimmy Huang</p>
+          <svg class="hero-signature" viewBox="0 0 460 110" role="img" aria-labelledby="signature-name">
+            <title id="signature-name">Jimmy Huang</title>
+            <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+              <path pathLength="1" style="--ink-start: .45s; --ink-time: .26s" d="M26 38 Q46 25 66 28 M52 29 C44 54 34 95 17 98 C4 101 5 82 16 76"/>
+              <path pathLength="1" style="--ink-start: .71s; --ink-time: .16s" d="M57 60 C43 83 43 93 53 90 Q63 87 74 68"/>
+              <path pathLength="1" style="--ink-start: .87s; --ink-time: .23s" d="M74 58 Q71 72 65 90 C75 76 88 57 95 58 C101 59 92 77 89 85 C98 73 111 55 116 59 C123 64 100 99 124 85 Q130 81 140 64"/>
+              <path pathLength="1" style="--ink-start: 1.1s; --ink-time: .22s" d="M138 57 Q134 74 129 86 C144 65 151 57 156 58 C164 59 152 79 150 85 C161 68 171 56 177 59 C183 64 163 94 181 85 Q188 80 194 65"/>
+              <path pathLength="1" style="--ink-start: 1.32s; --ink-time: .28s" d="M196 58 C187 79 187 87 196 85 C206 82 217 63 223 54 C212 79 207 105 194 105 Q185 105 184 96 M61 48 L65 43"/>
+              <path pathLength="1" style="--ink-start: 1.6s; --ink-time: .24s" d="M263 23 C252 45 239 71 240 92 M302 13 C289 32 278 58 269 91 M236 58 C258 47 280 44 305 46"/>
+              <path pathLength="1" style="--ink-start: 1.84s; --ink-time: .20s" d="M299 61 C289 83 291 90 300 87 Q309 84 322 62 C311 85 316 90 325 83 L333 73"/>
+              <path pathLength="1" style="--ink-start: 2.04s; --ink-time: .18s" d="M351 63 C346 53 335 61 329 74 C320 96 341 91 354 62 C347 79 343 95 363 76"/>
+              <path pathLength="1" style="--ink-start: 2.22s; --ink-time: .18s" d="M368 59 Q364 71 358 87 C371 73 384 57 390 60 C398 65 375 94 394 84 L405 73"/>
+              <path pathLength="1" style="--ink-start: 2.4s; --ink-time: .33s" d="M424 63 C425 50 410 56 403 69 C394 90 411 90 427 66 L436 49 C425 79 420 105 406 105 C401 105 398 100 399 94"/>
+            </g>
+          </svg>
         </div>
 
         <nav class="hero-links" aria-label="作品集導覽" data-i18n-aria="portfolioNavigation">
@@ -114,29 +128,37 @@
       </section>
 
       <section class="about-work section" id="about-work" aria-labelledby="work-title">
-        <div class="section-heading reveal">
-          <div>
+        <header class="chapter-cover reveal">
+          <div class="chapter-masthead">
             <p class="section-index" data-i18n="workIndex">01 / 關於與作品</p>
             <h2 id="work-title" data-i18n="projectsTitle">精選專案</h2>
           </div>
-          <p class="section-copy" data-i18n="projectsCopy">
+          <div class="chapter-caption">
+            <p class="section-copy" data-i18n="projectsCopy">
             我相信好的設計不只要好看，更需要解決正確的問題。以下為精選專案；每一個案例皆能點擊查看完整背景、方法與成果。
           </p>
-        </div>
+            <a class="chapter-link" href="#project-grid"><span data-i18n="viewWork">查看作品</span><span aria-hidden="true">↘</span></a>
+          </div>
+        </header>
 
         <div class="project-grid" id="project-grid" aria-live="polite"></div>
       </section>
 
       <section class="profile section" id="profile" aria-labelledby="profile-title">
-        <div class="profile-intro reveal">
-          <p class="section-index" data-i18n="profileIndex">02 / 個人簡介</p>
-          <h2 id="profile-title" data-i18n="profileTitle">連結人、產品與可能性的設計師。</h2>
-          <p class="profile-summary" data-i18n="heroIntro">
-            我是 Jimmy，擁有 2 年以上 Web／Mobile UI/UX 產品設計經驗，擅長將模糊需求轉化為可執行的產品架構與介面規格。
-            曾參與 B2B 數位平台從 0→1 的資訊架構、Design System、開發協作到 Design QA 上線流程。
-          </p>
-        </div>
-        <div class="profile-details reveal">
+        <header class="chapter-cover reveal">
+          <div class="chapter-masthead">
+            <p class="section-index" data-i18n="profileIndex">02 / 個人簡介</p>
+            <h2 id="profile-title" data-i18n="profileTitle">連結人、產品與可能性的設計師。</h2>
+          </div>
+          <div class="chapter-caption">
+            <p class="profile-summary" data-i18n="heroIntro">
+              我是 Jimmy，擁有 2 年以上 Web／Mobile UI/UX 產品設計經驗，擅長將模糊需求轉化為可執行的產品架構與介面規格。
+              曾參與 B2B 數位平台從 0→1 的資訊架構、Design System、開發協作到 Design QA 上線流程。
+            </p>
+            <a class="chapter-link" href="#profile-details"><span data-i18n="capabilitiesTitle">專業能力</span><span aria-hidden="true">↘</span></a>
+          </div>
+        </header>
+        <div class="profile-details reveal" id="profile-details">
           <p data-i18n="profileCopy">
             我能從市場產品 Benchmark 與需求拆解建立資訊架構、操作流程和介面規格，並在使用者體驗、設計一致性與工程可行性之間取得平衡。具備資料密集型 B2B Dashboard、多語系、響應式設計，以及跨 PM、設計與工程團隊協作經驗。
           </p>
@@ -190,17 +212,20 @@
       </section>
 
       <section class="experience section" id="experience" aria-labelledby="experience-title">
-        <div class="section-heading reveal">
-          <div>
+        <header class="chapter-cover reveal">
+          <div class="chapter-masthead">
             <p class="section-index" data-i18n="experienceIndex">03 / 經歷</p>
             <h2 id="experience-title" data-i18n="experienceTitle">工作經歷</h2>
           </div>
-          <p class="section-copy" data-i18n="experienceCopy">
+          <div class="chapter-caption">
+            <p class="section-copy" data-i18n="experienceCopy">
             從需求拆解、產品架構、介面設計與 Design System，到開發協作、Design QA 與上線迭代，累積完整的 Web／Mobile 產品設計經驗。
           </p>
-        </div>
+            <a class="chapter-link" href="#experience-timeline"><span data-i18n="viewTimeline">查看經歷</span><span aria-hidden="true">↘</span></a>
+          </div>
+        </header>
 
-        <div class="experience-list">
+        <div class="experience-list" id="experience-timeline">
           <article class="experience-item reveal">
             <div class="experience-period" data-i18n="experienceCurrentPeriod">2025/06 — 現職</div>
             <div>
@@ -267,14 +292,18 @@
       </section>
 
       <section class="contact section" id="contact" aria-labelledby="contact-title">
-        <p class="section-index reveal" data-i18n="contactIndex">04 / 聯絡</p>
-        <div class="contact-main reveal">
-          <h2 id="contact-title" data-i18n="contactTitle">有合作想法嗎？</h2>
-          <a class="contact-link" href="mailto:qsceszwdax2@gmail.com">
-            <span>qsceszwdax2@gmail.com</span>
-            <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
-          </a>
-        </div>
+        <header class="chapter-cover reveal">
+          <div class="chapter-masthead">
+            <p class="section-index" data-i18n="contactIndex">04 / 聯絡</p>
+            <h2 id="contact-title" data-i18n="contactTitle">有合作想法嗎？</h2>
+          </div>
+          <div class="chapter-caption">
+            <a class="contact-link" href="mailto:qsceszwdax2@gmail.com">
+              <span>qsceszwdax2@gmail.com</span>
+              <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </header>
         <div class="contact-footer reveal">
           <p data-i18n="contactLocation">目前位於台灣，歡迎交流與合作</p>
           <div class="social-links">
@@ -302,9 +331,11 @@
           <i class="ph ph-x" aria-hidden="true"></i>
         </button>
         <div class="dialog-content">
-          <header class="dialog-heading">
-            <p class="dialog-kicker" id="dialog-kicker"></p>
-            <h2 id="dialog-title"></h2>
+          <header class="dialog-heading chapter-cover">
+            <div class="chapter-masthead">
+              <p class="dialog-kicker" id="dialog-kicker"></p>
+              <h2 id="dialog-title"></h2>
+            </div>
             <p class="dialog-summary" id="dialog-summary"></p>
             <a class="dialog-website" id="dialog-website" href="#" target="_blank" rel="noreferrer" hidden>
               <span></span>
