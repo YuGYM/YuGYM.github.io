@@ -186,7 +186,7 @@ function localizedTags(project) {
 const projects = [
   {
     id: "01",
-    title: "Casino Platform UI/UX Design",
+    title: "Casino Platform",
     category: "UI/UX Design",
     filter: "uiux",
     color: "#20232c",
