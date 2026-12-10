@@ -619,23 +619,22 @@ function projectCard(project, index) {
   const thumbnail = project.thumbnail
     ? `<img class="project-thumb-image" src="${project.thumbnail.src}" width="${project.thumbnail.width}" height="${project.thumbnail.height}" alt="" loading="lazy" decoding="async"${thumbnailPosition} />`
     : `<span class="thumb-number">${project.id}</span>`;
-  const projectMeta = project.tags
-    ? `<p class="project-tags">${localizedTags(project).map((tag) => `<span>${tag}</span>`).join("")}</p>`
-    : `<p>${project.category}</p>`;
-  const projectYear = project.year ? `<span class="project-year">${project.year}</span>` : "";
+  const projectMeta = project.tags ? localizedTags(project) : [project.category];
+  const tags = [...projectMeta, project.year].filter(Boolean)
+    .map((tag) => `<span>${tag}</span>`).join("");
 
   article.innerHTML = `
     <button class="project-trigger" type="button" data-project="${project.id}" aria-label="${translate("openCaseStudy", { title: project.title })}">
       <span class="project-thumb${project.thumbnail ? " has-image" : ""}" style="--project-color: ${project.color}">
         ${thumbnail}
-        <span class="thumb-icon"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
-      </span>
-      <span class="project-info">
-        <span>
-          <h3>${project.title}</h3>
-          ${projectMeta}
+        <span class="project-info">
+          <span class="project-title">${project.title}</span>
+          <span class="project-tags">${tags}</span>
         </span>
-        ${projectYear}
+        <span class="project-preview" aria-hidden="true">
+          <span class="project-title">${project.title}</span>
+          <span class="project-preview-icon">▶</span>
+        </span>
       </span>
     </button>
   `;
