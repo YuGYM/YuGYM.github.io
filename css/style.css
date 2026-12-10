@@ -532,7 +532,6 @@ button {
 
 .experience-item > *,
 .profile > *,
-.project-info > *,
 .contact-link > * {
   min-width: 0;
 }
@@ -734,8 +733,12 @@ button {
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(32px, 5vw, 72px) clamp(18px, 3vw, 44px);
+  gap: clamp(16px, 2vw, 28px);
   margin-top: 64px;
+}
+
+@media (min-width: 1000px) {
+  .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 .project-card {
@@ -799,7 +802,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 700ms var(--ease-out);
+  transition: filter 300ms ease, transform 700ms var(--ease-out);
 }
 
 .thumb-number {
@@ -810,23 +813,6 @@ button {
   line-height: 1;
   letter-spacing: -0.08em;
   transition: transform 650ms var(--ease-out);
-}
-
-.thumb-icon {
-  position: absolute;
-  z-index: 2;
-  top: 22px;
-  right: 22px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  color: #fff;
-  background: var(--accent);
-  border-radius: 50%;
-  opacity: 1;
-  transform: translate(0, 0);
-  transition: opacity 350ms ease, transform 500ms var(--ease-out);
 }
 
 .project-trigger:hover .project-thumb::before {
@@ -842,58 +828,84 @@ button {
   transform: scale(1.08) rotate(-2deg);
 }
 
-.project-trigger:hover .project-thumb-image {
-  transform: scale(1.035);
-}
-
-.project-trigger:is(:hover, :focus-visible) .thumb-icon {
-  transform: translate(4px, -4px);
-}
-
-.project-trigger:is(:hover, :focus-visible) .project-info {
-  border-color: var(--accent);
-}
-
-.project-trigger:is(:hover, :focus-visible) .project-info h3 {
-  color: var(--accent);
+.project-info,
+.project-preview {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 1.5vw, 22px);
+  color: #fff;
+  overflow-wrap: anywhere;
+  transition: opacity 250ms ease;
 }
 
 .project-info {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 20px;
-  margin-top: 8px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--ink);
-  transition: border-color 220ms ease;
+  justify-content: end;
+  gap: 5px;
+  background: linear-gradient(0deg, rgb(0 0 0 / 92%), rgb(0 0 0 / 55%) 24%, transparent 56%);
 }
 
-.project-info h3 {
-  margin: 0 0 5px;
-  font-size: clamp(1.15rem, 2.35vw, 2rem);
+.project-preview {
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  background: rgb(0 0 0 / 64%);
+  opacity: 0;
+}
+
+.project-title {
+  font-size: clamp(1.05rem, 1.6vw, 1.55rem);
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.25;
   letter-spacing: -0.025em;
-}
-
-.project-info p,
-.project-year {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.78rem;
 }
 
 .project-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 12px;
-  color: var(--muted-secondary) !important;
+  gap: 3px 9px;
+  color: #eee;
+  font-size: 0.75rem;
 }
 
-.project-tags span {
-  white-space: nowrap;
+.project-preview-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid currentColor;
+  font-size: 0.95rem;
 }
+
+.project-trigger {
+  border-radius: 4px;
+}
+
+.project-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .project-trigger:hover .project-thumb-image {
+    filter: blur(3px);
+    transform: scale(1.045);
+  }
+
+  .project-trigger:hover .project-preview { opacity: 1; }
+  .project-trigger:hover .project-info { opacity: 0; }
+}
+
+.project-trigger:focus-visible .project-thumb-image {
+  filter: blur(3px);
+  transform: scale(1.045);
+}
+
+.project-trigger:focus-visible .project-preview { opacity: 1; }
+.project-trigger:focus-visible .project-info { opacity: 0; }
 
 .profile {
   background: var(--paper);
@@ -1891,7 +1903,6 @@ button {
     gap: 28px;
   }
   .project-grid { grid-template-columns: 1fr; margin-top: 44px; }
-  .thumb-icon { top: 12px; right: 12px; width: 36px; height: 36px; }
   .experience-list { margin-top: 44px; }
   .experience-item { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
   .experience-item h3 { font-size: clamp(1.35rem, 7vw, 1.75rem); }
@@ -1947,8 +1958,6 @@ button {
   .brand { gap: 8px; }
   .brand-mark { width: 30px; height: 30px; flex-basis: 30px; }
   .button-dark { width: 100%; }
-  .project-info { gap: 10px; }
-  .project-year { flex: 0 0 auto; }
   .experience-highlights { padding-left: 1.05em; }
   .tool-icons { gap: 10px; }
   .tool-icon { width: 52px; height: 52px; padding: 9px; }
