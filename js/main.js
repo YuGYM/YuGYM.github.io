@@ -633,7 +633,7 @@ function projectCard(project, index) {
         </span>
         <span class="project-preview" aria-hidden="true">
           <span class="project-title">${project.title}</span>
-          <span class="project-preview-icon">▶</span>
+          <span class="project-preview-icon"><i class="ph ph-arrow-up-right"></i></span>
         </span>
       </span>
     </button>
