@@ -1,0 +1,59 @@
+#profile { padding-bottom:0 }
+#profile .chapter-cover { border-bottom:0; padding-bottom:clamp(100px,11vw,170px) }
+#experience { border-top:0 }
+#profile-details {
+  position:relative;
+  isolation:isolate;
+  display:block;
+  margin:-72px calc(-1 * var(--content-edge)) -64px;
+  padding:112px 0 105px;
+  z-index:2;
+  text-align:center;
+  color:#f5f6ff;
+  background:radial-gradient(ellipse at 70% 60%,#30265777,transparent 48%),
+    radial-gradient(ellipse at 24% 42%,#17356999,transparent 48%),#070c1e;
+}
+#profile-details canvas { position:absolute; inset:0; width:100%; height:100%; z-index:-1 }
+#profile-details h3 { margin:0 0 16px; font-size:clamp(26px,3vw,44px); letter-spacing:.04em }
+#profile-details p {
+  font-size:clamp(15px,1.16vw,18px); line-height:1.85; max-width:min(88%,44em);
+  margin:auto; padding:0; border:0; color:#d4daf1; text-wrap:balance;
+}
+#profile-details .capability-label { display:none }
+#profile-details .capabilities {
+  position:relative; display:block; margin:32px auto 0; padding:0; border:0;
+  width:min(100%,1420px); height:clamp(410px,34vw,495px);
+}
+#profile-details ul { display:block; margin:0; padding:0; list-style:none }
+#profile-details li {
+  position:absolute; display:grid; place-items:center; padding:0;
+  transform:translate(-50%,-50%); border:none; background:none;
+  width:auto; height:auto; transition:opacity .25s; color:inherit;
+}
+#profile-details button {
+  display:grid; place-items:center; cursor:pointer; color:inherit; background:none;
+  border:0; padding:0; font:500 clamp(13px,1.12vw,17px)/1.3 var(--font);
+  white-space:nowrap; min-height:44px; text-shadow:0 0 6px #070c1e,0 0 4px #070c1e;
+}
+#profile-details .core button { font-size:clamp(17px,1.55vw,23px); font-weight:600 }
+#profile-details .capability-list button:before {
+  content:""; width:7px; height:7px; border-radius:50%; background:white;
+  box-shadow:0 0 5px 2px #97ccff,0 0 19px 5px #467bff;
+}
+#profile-details .capability-list .core button:before {
+  width:13px; height:13px; box-shadow:0 0 6px 3px #cbbcff,0 0 28px 10px #8560fe,0 0 0 10px #b6aaff28;
+  margin-bottom:12px;
+}
+#profile-details .tool-icon button {
+  width:46px; height:46px; border-radius:50%; background:#ecedff;
+  box-shadow:0 0 0 5px #899aff20,0 0 24px #749bff60;
+}
+#profile-details img { width:26px; height:26px; object-fit:contain }
+#profile-details .muted { opacity:.35 }
+#profile-details button:is(:focus-visible,:hover,[aria-pressed=true]) { filter:drop-shadow(0 0 6px #9dafff) }
+@media(max-width:899px) {
+  #profile-details .capabilities { max-width:540px; height:870px; margin-top:16px }
+  #profile-details button { font-size:clamp(11px,3.3vw,14px) }
+  #profile-details .core button { font-size:clamp(15px,4.2vw,19px) }
+  #profile-details p { text-align:left; max-width:min(86%,34em) }
+}
