@@ -1534,6 +1534,17 @@ button {
   margin-top: clamp(36px, 4vw, 84px);
 }
 
+.project-dialog.is-media-project .dialog-media:has(.portfolio-page) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.portfolio-page { display: block; cursor: zoom-in; }
+.portfolio-page:focus-visible { outline-offset: -4px; }
+.portfolio-page img { display: block; width: 100%; height: auto; }
+
 .dialog-media-item {
   display: grid;
   overflow: hidden;

@@ -183,7 +183,74 @@ function localizedTags(project) {
 }
 
 // Replace these sample projects with real case studies when they are ready.
+function greenlyMedia(folder, pages) {
+  return pages.map((alt, index) => {
+    const path = `assets/projects/greenly-${folder}/${index + 1}`;
+    return {
+      type: "image", src: path + ".webp", small: path + "-sm.webp",
+      width: 1920, height: 1080, alt
+    };
+  });
+}
+
 const projects = [
+  {
+    id: "05",
+    title: "Greenly 綠芽・個人碳管理 App",
+    filter: "uiux",
+    tags: ["Mobile App", "UI/UX Design"],
+    color: "#acf34a",
+    summary: {
+      zh: "從自備杯到單車通勤，Greenly 讓使用者記錄日常行動、查看減碳量的估算依據，並追蹤每月目標。",
+      en: "Greenly helps people log everyday choices, from bringing a reusable cup to cycling to work, see how carbon savings are estimated and track monthly goals."
+    },
+    website: {
+      url: "https://www.figma.com/proto/NvQeByG0Zpg6tAUcm5jR7Y/%E7%B6%A0%E8%8A%BD?page-id=0%3A1&node-id=191-874&starting-point-node-id=191%3A874&scaling=scale-down&content-scaling=fixed",
+      label: { zh: "體驗互動原型", en: "Try the prototype" }
+    },
+    thumbnail: { src: "assets/projects/greenly-app/cover.webp", width: 960, height: 720 },
+    media: greenlyMedia("app", [
+      "綠芽 Greenly｜個人碳管理 App",
+      "產品定位｜從淨零排放到個人碳管理",
+      "品牌識別｜日常減碳行動",
+      "IA 資訊架構｜四個分頁與減碳明細",
+      "介面導覽｜記錄行動與追蹤進度",
+      "自備杯情境｜發票在載具裡",
+      "上傳佐證｜一張必填，一張選填",
+      "原單補件｜一筆行動只計一次",
+      "減碳明細｜本月目標與估算依據",
+      "企業活動｜單車通勤挑戰",
+      "積分與票券｜兌換不影響減碳紀錄",
+      "功能總覽｜日常減碳 Mockups",
+      "測試計畫｜看懂進度與選擇行動",
+      "互動原型｜明天，想怎麼減碳？"
+    ])
+  },
+  {
+    id: "06",
+    title: "Greenly 綠芽・今天也在發芽",
+    filter: "ip",
+    tags: ["IP Design", "Character Design"],
+    color: "#c8fa80",
+    summary: {
+      zh: "綠芽用頭上的兩片葉子表達心情。從角色四視圖、動作與表情，到 16 張聊天貼圖和隨行吊飾，看看綠芽如何走進日常。",
+      en: "Greenly’s two leaves reveal its mood. Explore the character from four angles, then see how its gestures and expressions translate into 16 chat stickers and a bag charm."
+    },
+    thumbnail: { src: "assets/projects/greenly-ip/cover.webp", width: 960, height: 720 },
+    media: greenlyMedia("ip", [
+      "綠芽 Greenly｜今天也在發芽",
+      "角色故事｜早安，我叫綠芽",
+      "造型語彙｜雙葉、黑豆眼與果凍身體",
+      "角色四視圖｜正面、斜側、側面、背面",
+      "平面識別｜從立體輪廓到綠芽標誌",
+      "情境精靈｜六個狀態與動作",
+      "減碳日常｜自備杯、慢跑與單車海報",
+      "表情設計｜心事都寫在葉子上",
+      "聊天貼圖｜今天也在發芽・16 張",
+      "周邊概念｜隨行吊飾",
+      "尾聲｜明天見"
+    ])
+  },
   {
     id: "01",
     title: "Casino Platform",
@@ -651,6 +718,16 @@ function renderProjectMediaItem(item, index, project) {
   const accessibleLabel = currentLanguage === "zh"
     ? item.label || item.alt || translate("projectImage", { title: project.title, number: index + 1 })
     : item.labelEn || item.altEn || translate("projectImage", { title: project.title, number: index + 1 });
+
+  if (item.small) {
+    return `
+      <a class="portfolio-page" href="${item.src}" target="_blank" rel="noopener">
+        <img src="${item.src}" srcset="${item.small} 960w, ${item.src} 1920w"
+          sizes="(max-width: 700px) 100vw, 1200px" width="${item.width}" height="${item.height}"
+          alt="${accessibleLabel}" loading="lazy" decoding="async" />
+      </a>
+    `;
+  }
 
   if (item.type === "video") {
     return `
