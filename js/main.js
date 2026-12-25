@@ -397,7 +397,7 @@ const projects = [
         { label: "Role", value: "UI/UX Designer" },
         { label: "Platform", value: "Desktop / Mobile Web" },
         { label: "Scope", value: "IA / Sitemap / Navigation / Wireframe" },
-        { label: "Pages", value: { zh: "約 20 Pages", en: "Approx. 20 pages" } }
+        { label: "Pages", value: { zh: "約 10 Pages", en: "Approx. 10 pages" } }
       ],
       overview: {
         title: "Project Overview",
@@ -434,8 +434,8 @@ const projects = [
           en: "I reorganized the client's content and product data into an actionable website structure, then translated the hierarchy into a sitemap and wireframes."
         },
         items: {
-          zh: ["分析產品內容與分類關係", "規劃網站 Information Architecture", "建立 Sitemap", "設計產品 Navigation", "規劃 Desktop / Mobile 不同的操作方式", "製作約 20 個頁面的 Wireframe", "與團隊確認網站架構與頁面內容"],
-          en: ["Analyze product content and category relationships", "Plan the website information architecture", "Create the sitemap", "Design product navigation", "Plan distinct desktop and mobile interactions", "Produce wireframes for approximately 20 pages", "Align the site structure and page content with the team"]
+          zh: ["分析產品內容與分類關係", "規劃網站 Information Architecture", "建立 Sitemap", "設計產品 Navigation", "規劃 Desktop / Mobile 不同的操作方式", "製作約 10 個頁面的 Wireframe", "與團隊確認網站架構與頁面內容"],
+          en: ["Analyze product content and category relationships", "Plan the website information architecture", "Create the sitemap", "Design product navigation", "Plan distinct desktop and mobile interactions", "Produce wireframes for approximately 10 pages", "Align the site structure and page content with the team"]
         }
       },
       informationArchitecture: {
@@ -485,8 +485,8 @@ const projects = [
       wireframe: {
         title: "Wireframe",
         description: {
-          zh: "確認 Sitemap 與主要 Navigation 後，我將內容架構轉化為 Wireframe，並完成約 20 個頁面的規劃。這個階段主要確認 Content Priority、Layout Hierarchy、Product Category、Navigation、CTA Placement、Form Structure，以及 Desktop / Mobile Layout。",
-          en: "After confirming the sitemap and primary navigation, I translated the content structure into wireframes for approximately 20 pages. This phase validated content priority, layout hierarchy, product categories, navigation, CTA placement, form structure, and desktop/mobile layouts."
+          zh: "確認 Sitemap 與主要 Navigation 後，我將內容架構轉化為 Wireframe，並完成約 10 個頁面的規劃。這個階段主要確認 Content Priority、Layout Hierarchy、Product Category、Navigation、CTA Placement、Form Structure，以及 Desktop / Mobile Layout。",
+          en: "After confirming the sitemap and primary navigation, I translated the content structure into wireframes for approximately 10 pages. This phase validated content priority, layout hierarchy, product categories, navigation, CTA placement, form structure, and desktop/mobile layouts."
         },
         image: "assets/projects/ai-solutions/02-wireframe.jpg",
         alt: { zh: "宜國科技網站 Desktop Wireframe", en: "YiGuo Technology desktop wireframe" }
