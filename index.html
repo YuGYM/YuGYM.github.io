@@ -60,9 +60,9 @@
       href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"
     />
     <link rel="stylesheet" href="css/style.css?v=greenly-1" />
-    <script src="js/main.js?v=greenly-1" defer></script>
-    <link rel="stylesheet" href="css/sky.css" />
-    <script src="js/sky.js" defer></script>
+    <script src="js/main.js?v=constellation-1" defer></script>
+    <link rel="stylesheet" href="css/sky.css?v=constellation-1" />
+    <script src="js/sky.js?v=constellation-1" defer></script>
   </head>
 
   <body>
@@ -164,53 +164,52 @@
           <canvas aria-hidden="true"></canvas>
           <h3 data-i18n="capabilitiesTitle">專業能力</h3>
           <p data-i18n="profileCopy">
-            我從競品分析與需求拆解出發，規劃資訊架構、操作流程與介面。從 B2B 儀表板到多語系產品，我和 PM、工程師一起把設計落實到不同裝置。
+            我從競品分析與需求拆解出發，規劃資訊架構、操作流程與介面。從 B2B 儀⁠表⁠板到多語系產品，我和 PM、工程師一起把設計落實到不同裝置。
           </p>
-          <div class="capabilities">
-            <div>
-              <span class="capability-label" data-i18n="capabilitiesTitle">專業能力</span>
-              <ul class="capability-list" aria-label="設計專業能力" data-i18n-aria="designCapabilities">
-                <li>UI/UX Design</li>
-                <li>Information Architecture</li>
-                <li>Sitemap</li>
-                <li>User Flows</li>
-                <li>Wireframe</li>
-                <li>Responsive Design</li>
-                <li>Localization Design</li>
-                <li>Feature Benchmarking</li>
-                <li>Design QA</li>
-                <li>Design System</li>
-                <li>Design Tokens</li>
-                <li>Component Library</li>
-                <li>Prototype</li>
+          <div class="constellations">
+            <article class="constellation" data-group="ia" aria-labelledby="group-ia">
+              <ul class="constellation-map">
+                <li data-side="top" style="--x: 30%; --y: 15%"><button type="button" aria-pressed="false">Feature Benchmarking</button></li>
+                <li data-side="left" style="--x: 39%; --y: 53%"><button type="button" aria-pressed="false">Sitemap</button></li>
+                <li data-side="top" style="--x: 73%; --y: 36%"><button type="button" aria-pressed="false">User Flows</button></li>
               </ul>
-            </div>
-            <div>
-              <span class="capability-label" data-i18n="toolsTitle">工具</span>
-              <ul class="tool-icons" aria-label="設計與開發工具" data-i18n-aria="designTools">
-                <li class="tool-icon" role="img" aria-label="Figma" title="Figma">
-                  <img src="https://api.iconify.design/logos/figma.svg" alt="" loading="lazy" />
-                </li>
-                <li class="tool-icon" role="img" aria-label="HTML5" title="HTML5">
-                  <img src="https://api.iconify.design/logos/html-5.svg" alt="" loading="lazy" />
-                </li>
-                <li class="tool-icon" role="img" aria-label="CSS3" title="CSS3">
-                  <img src="https://api.iconify.design/logos/css-3.svg" alt="" loading="lazy" />
-                </li>
-                <li class="tool-icon" role="img" aria-label="Adobe Photoshop" title="Adobe Photoshop">
-                  <img src="https://api.iconify.design/logos/adobe-photoshop.svg" alt="" loading="lazy" />
-                </li>
-                <li class="tool-icon" role="img" aria-label="Adobe Illustrator" title="Adobe Illustrator">
-                  <img src="https://api.iconify.design/logos/adobe-illustrator.svg" alt="" loading="lazy" />
-                </li>
-                <li class="tool-icon" role="img" aria-label="Adobe After Effects" title="Adobe After Effects">
-                  <img src="https://api.iconify.design/logos/adobe-after-effects.svg" alt="" loading="lazy" />
-                </li>
-                <li class="tool-icon" role="img" aria-label="Jira" title="Jira">
-                  <img src="https://api.iconify.design/logos/jira.svg" alt="" loading="lazy" />
-                </li>
+              <h4 id="group-ia">Information Architecture</h4>
+              <p class="evidence" data-i18n-html="evidenceIa">為宜國科技重新整理大量產品與多層級分類，規劃 Sitemap 與兩套導覽：Desktop 階層展開，Mobile 逐層進入。</p>
+              <button class="proof-link" type="button" data-open-project="02"><span data-i18n="proofIa">查看宜國科技案例</span><span aria-hidden="true">↗</span></button>
+            </article>
+            <article class="constellation" data-group="ux" aria-labelledby="group-ux">
+              <ul class="constellation-map">
+                <li data-side="left" style="--x: 27%; --y: 57%"><button type="button" aria-pressed="false">Wireframe</button></li>
+                <li data-side="top" style="--x: 33%; --y: 16%"><button type="button" aria-pressed="false">Responsive Design</button></li>
+                <li data-side="top" style="--x: 73%; --y: 25%"><button type="button" aria-pressed="false">Localization Design</button></li>
+                <li data-side="right" style="--x: 74%; --y: 60%"><button type="button" aria-pressed="false">Prototype</button></li>
               </ul>
-            </div>
+              <h4 id="group-ux">UI/UX Design</h4>
+              <p class="evidence" data-i18n-html="evidenceUx">從 0 到 1 設計 B2B 平台<strong>約 46 個核心頁面</strong>，上線首月單一站點累積<strong>逾 5 萬名註冊用戶</strong>。</p>
+              <button class="proof-link" type="button" data-open-project="01"><span data-i18n="proofUx">查看 Casino Platform</span><span aria-hidden="true">↗</span></button>
+            </article>
+            <article class="constellation" data-group="ds" aria-labelledby="group-ds">
+              <ul class="constellation-map">
+                <li data-side="left" style="--x: 35%; --y: 50%"><button type="button" aria-pressed="false">Design Tokens</button></li>
+                <li data-side="top" style="--x: 50%; --y: 14%"><button type="button" aria-pressed="false">Component Library</button></li>
+                <li data-side="right" style="--x: 69%; --y: 47%"><button type="button" aria-pressed="false">Design QA</button></li>
+              </ul>
+              <h4 id="group-ds">Design System</h4>
+              <p class="evidence" data-i18n-html="evidenceDs">從 0 建立 Design System 與 Figma Library，涵蓋 Design Tokens、Light／Dark Mode 與元件規範。平台套版上線後累積 <strong>10+ 客戶採用</strong>。</p>
+              <a class="proof-link" href="#experience"><span data-i18n="proofDs">查看工作經歷</span><span aria-hidden="true">↘</span></a>
+            </article>
+          </div>
+          <div class="toolbelt">
+            <span class="toolbelt-label" data-i18n="toolsTitle">工具</span>
+            <ul aria-label="設計與開發工具" data-i18n-aria="designTools">
+              <li><img src="assets/icons/figma.svg" alt="" width="20" height="20" />Figma</li>
+              <li><img src="assets/icons/adobe-photoshop.svg" alt="" width="20" height="20" />Photoshop</li>
+              <li><img src="assets/icons/adobe-illustrator.svg" alt="" width="20" height="20" />Illustrator</li>
+              <li><img src="assets/icons/adobe-after-effects.svg" alt="" width="20" height="20" />After Effects</li>
+              <li><img src="assets/icons/html-5.svg" alt="" width="20" height="20" />HTML5</li>
+              <li><img src="assets/icons/css-3.svg" alt="" width="20" height="20" />CSS3</li>
+              <li><img src="assets/icons/jira.svg" alt="" width="20" height="20" />Jira</li>
+            </ul>
           </div>
         </div>
       </section>

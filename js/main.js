@@ -24,8 +24,14 @@ const translations = {
     projectsCopy: "我相信好的設計不只要好看，更需要解決正確的問題。以下為精選專案；每一個案例皆能點擊查看完整背景、方法與成果。",
     profileIndex: "02 / 個人簡介",
     profileTitle: "連結人、產品與可能性的設計師。",
-    profileCopy: "我從競品分析與需求拆解出發，規劃資訊架構、操作流程與介面。從 B2B 儀表板到多語系產品，我和 PM、工程師一起把設計落實到不同裝置。",
+    profileCopy: "我從競品分析與需求拆解出發，規劃資訊架構、操作流程與介面。從 B2B 儀\u2060表\u2060板到多語系產品，我和 PM、工程師一起把設計落實到不同裝置。",
     capabilitiesTitle: "專業能力",
+    evidenceIa: "為宜國科技重新整理大量產品與多層級分類，規劃 Sitemap 與兩套導覽：Desktop 階層展開，Mobile 逐層進入。",
+    evidenceUx: "從 0 到 1 設計 B2B 平台<strong>約 46 個核心頁面</strong>，上線首月單一站點累積<strong>逾 5 萬名註冊用戶</strong>。",
+    evidenceDs: "從 0 建立 Design System 與 Figma Library，涵蓋 Design Tokens、Light／Dark Mode 與元件規範。平台套版上線後累積 <strong>10+ 客戶採用</strong>。",
+    proofIa: "查看宜國科技案例",
+    proofUx: "查看 Casino Platform",
+    proofDs: "查看工作經歷",
     designCapabilities: "設計專業能力",
     toolsTitle: "工具",
     designTools: "設計與開發工具",
@@ -97,6 +103,12 @@ const translations = {
     profileTitle: "A designer who connects people, product and possibility.",
     profileCopy: "I turn product research and requirements into clear workflows and interfaces. I work with PMs and engineers to bring B2B dashboards and multilingual products to life across devices.",
     capabilitiesTitle: "Capabilities",
+    evidenceIa: "Reorganized a large, multi-level product catalog for YiGuo Technology into a clear sitemap and two navigation models: hierarchical on desktop, step by step on mobile.",
+    evidenceUx: "Designed <strong>about 46 core pages</strong> of a B2B platform from 0 to 1. A single site passed <strong>50,000 registrations</strong> in its first month.",
+    evidenceDs: "Built a design system and Figma library from scratch, covering design tokens, light and dark modes and component guidelines. <strong>More than 10 clients</strong> have since adopted the platform template.",
+    proofIa: "View the YiGuo case",
+    proofUx: "View Casino Platform",
+    proofDs: "View experience",
     designCapabilities: "Design capabilities",
     toolsTitle: "Tools",
     designTools: "Design and development tools",
@@ -905,6 +917,10 @@ function closeProject() {
 grid.addEventListener("click", (event) => {
   const trigger = event.target.closest(".project-trigger");
   if (trigger) openProject(trigger.dataset.project, trigger);
+});
+
+document.querySelectorAll("[data-open-project]").forEach((button) => {
+  button.addEventListener("click", () => openProject(button.dataset.openProject, button));
 });
 
 closeButton.addEventListener("click", closeProject);

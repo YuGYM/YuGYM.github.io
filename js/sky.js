@@ -1,56 +1,70 @@
 (() => {
   const sky = document.querySelector("#profile-details");
-  const map = sky.querySelector(".capabilities");
   const canvas = sky.querySelector("canvas");
   const ctx = canvas.getContext("2d");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const narrow = matchMedia("(max-width: 899px)");
-  // Percent coordinates follow the existing skill list and tool list.
-  const wide = [[48,45],[21,40],[10,62],[33,19],[32,67],[84,38],[12,84],[12,12],[87,78],[69,58],[76,14],[63,87],[47,88],
-    [57,20],[95,20],[94,56],[41,9],[23,91],[53,68],[79,92]];
-  const small = [[39,43],[42,16],[20,26],[75,24],[29,34],[68,81],[31,90],[29,5],[76,95],[52,64],[25,73],[72,72],[72,49],
-    [71,38],[18,81],[47,98],[14,54],[36,57],[86,57],[83,7]];
-  const baseLinks = [[7,1],[1,2],[1,3],[2,6],[3,4],[1,4],[4,0],[3,0],[0,12],[4,12],[0,13],[13,9],[13,12],[0,9],[9,10],[9,11],[10,11],[9,5],[5,14],[5,15],[5,8],[11,8],[0,16],[0,17],[12,18],[6,5]];
-  const desktopLinks = [...baseLinks,[8,19],[7,3],[0,6]];
-  const mobileLinks = [...baseLinks,[3,19],[7,19],[10,6]];
-  const links = () => narrow.matches ? mobileLinks : desktopLinks;
-  let active = -1, selected = -1, frame, visible = false, dx = 0, dy = 0;
-  const nodes = [...map.querySelectorAll("li")].map((li,i) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    if (li.title) {
-      button.setAttribute("aria-label",li.title);
-      li.removeAttribute("role");
-    }
-    button.append(...li.childNodes);
-    li.append(button);
-    li.classList.toggle("core",[0,1,9].includes(i));
-    button.setAttribute("aria-pressed","false");
-    button.onpointerenter = e => { if (e.pointerType === "mouse") highlight(i); };
-    button.onpointerleave = () => highlight(selected);
-    button.onfocus = () => highlight(i);
-    button.onblur = () => highlight(selected);
-    button.onclick = () => select(selected === i ? -1 : i);
-    return {li,button};
+  const stacked = matchMedia("(max-width: 999px)");
+  const CORE = "core";
+  const CORE_X = .5, CORE_Y = .86;
+
+  // Lines inside each constellation. Names match the skill buttons.
+  const shapes = {
+    ia: { color: "110,168,255", links: [[CORE,"Sitemap"],[CORE,"User Flows"],["Sitemap","User Flows"],["Sitemap","Feature Benchmarking"]] },
+    ux: { color: "157,125,255", links: [[CORE,"Wireframe"],["Wireframe","Responsive Design"],[CORE,"Prototype"],["Prototype","Localization Design"],["Wireframe","Prototype"]] },
+    ds: { color: "206,139,255", links: [[CORE,"Design Tokens"],[CORE,"Component Library"],[CORE,"Design QA"],["Design Tokens","Component Library"],["Component Library","Design QA"]] }
+  };
+  // Relationships between constellations, revealed only for the active skill.
+  const bridges = [["User Flows","Wireframe"],["Sitemap","Localization Design"],["Design Tokens","Responsive Design"],
+    ["Component Library","Prototype"],["Design QA","Responsive Design"],["Feature Benchmarking","Wireframe"]];
+
+  const skills = new Map();
+  const groups = [...sky.querySelectorAll(".constellation")].map((element, g) => {
+    const group = { element, map: element.querySelector(".constellation-map"), ...shapes[element.dataset.group] };
+    group.core = { phase: g*2.1 };
+    group.nodes = [...group.map.querySelectorAll("li")].map((li, i) => {
+      const button = li.querySelector("button");
+      const node = { li, button, group, name: button.textContent.trim(), phase: g*5 + i*4 };
+      skills.set(node.name, node);
+      return node;
+    });
+    group.lines = group.links.map(pair => pair.map(name => name === CORE ? group.core : skills.get(name)));
+    return group;
   });
-  function select(i) {
-    selected = i;
-    nodes.forEach(({button},j) => button.setAttribute("aria-pressed",String(i === j)));
-    highlight(i);
-  }
-  function highlight(i) {
-    active = i;
-    nodes.forEach(({li},j) => li.classList.toggle("muted",i >= 0 && i !== j &&
-      !links().some(pair => pair.includes(i) && pair.includes(j))));
+  const crossings = bridges.map(pair => pair.map(name => skills.get(name)));
+
+  let active = null, selected = null, hoveredGroup = null;
+  let frame, visible = false, dx = 0, dy = 0;
+
+  function highlight(node) {
+    active = node;
+    skills.forEach(other => other.li.classList.toggle("muted", Boolean(node) && other.group !== node.group &&
+      !crossings.some(pair => pair.includes(node) && pair.includes(other))));
     if (still.matches) draw(0);
   }
-  sky.addEventListener("click",e => { if (!e.target.closest("button")) select(-1); });
-  sky.onkeydown = e => { if (e.key === "Escape") select(-1); };
-  sky.onpointermove = e => {
+  function select(node) {
+    selected = node;
+    skills.forEach(other => other.button.setAttribute("aria-pressed", String(other === node)));
+    highlight(node);
+  }
+  skills.forEach(node => {
+    const { button } = node;
+    button.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") highlight(node); });
+    button.addEventListener("pointerleave", () => highlight(selected));
+    button.addEventListener("focus", () => highlight(node));
+    button.addEventListener("blur", () => highlight(selected));
+    button.addEventListener("click", () => select(selected === node ? null : node));
+  });
+  groups.forEach(group => {
+    group.element.addEventListener("pointerenter", () => { hoveredGroup = group; if (still.matches) draw(0); });
+    group.element.addEventListener("pointerleave", () => { hoveredGroup = null; if (still.matches) draw(0); });
+  });
+  sky.addEventListener("click", e => { if (!e.target.closest("button, a")) select(null); });
+  sky.addEventListener("keydown", e => { if (e.key === "Escape") select(null); });
+  sky.addEventListener("pointermove", e => {
     if (e.pointerType !== "mouse" || still.matches) return;
     dx = (e.clientX / innerWidth - .5)*12;
     dy = (e.clientY / innerHeight - .5)*12;
-  };
+  });
 
   const dust = document.createElement("canvas");
   const stars = dust.getContext("2d");
@@ -74,69 +88,128 @@
       const x = Math.random()*w;
       const y = i%2 ? Math.random()*h : h*(.8-.47*x/w+(Math.random()-Math.random())*.33);
       const r = Math.random()**6;
-      stars.fillStyle = "rgba(193,211,255,"+(.13+r*.65)+")";
+      stars.fillStyle = "rgba(193,211,255,"+(.1+r*.55)+")";
       stars.beginPath();
       stars.arc(x,y,.34+r*.8,0,Math.PI*2);
       stars.fill();
-      if (i%127 === 0) {
-        stars.fillStyle = "#d5ddffac";
+      if (i%211 === 0) {
+        stars.fillStyle = "#d5ddff80";
         stars.fillRect(x-3,y,6,.8);
         stars.fillRect(x,y-4,.8,8);
       }
     }
-    nodes.forEach((node,i) => {
-      const [x,y] = (narrow.matches ? small : wide)[i];
-      node.left = x*map.clientWidth/100;
-      node.top = y*map.clientHeight/100;
-      node.anchor = i<13 ? (node.button.offsetHeight - parseFloat(getComputedStyle(node.button).lineHeight))/2 + (node.li.classList.contains("core") ? 6 : 0) : 0;
+    const origin = sky.getBoundingClientRect();
+    groups.forEach(group => {
+      const box = group.map.getBoundingClientRect();
+      const left = box.left-origin.left, top = box.top-origin.top;
+      group.core.left = left+box.width*CORE_X;
+      group.core.top = top+box.height*CORE_Y;
+      group.nodes.forEach(node => {
+        node.left = left+node.li.offsetLeft;
+        node.top = top+node.li.offsetTop;
+      });
     });
     draw(0);
   }
+
+  function float(node, t, amount) {
+    const ox = still.matches ? 0 : Math.sin(t*.6+node.phase)*amount*.6;
+    const oy = still.matches ? 0 : Math.cos(t*.83+node.phase*2)*amount;
+    node.x = node.left+ox;
+    node.y = node.top+oy;
+    if (node.li) node.li.style.transform = `translate(${ox}px,${oy}px)`;
+  }
+  function glow(x, y, radius, color, alpha) {
+    const fill = ctx.createRadialGradient(x,y,0,x,y,radius);
+    fill.addColorStop(0,`rgba(${color},${alpha})`);
+    fill.addColorStop(.3,`rgba(${color},${alpha*.32})`);
+    fill.addColorStop(1,`rgba(${color},0)`);
+    ctx.fillStyle = fill;
+    ctx.fillRect(x-radius,y-radius,radius*2,radius*2);
+  }
+  function dot(x, y, radius) {
+    ctx.fillStyle = "#fff";
+    ctx.beginPath();
+    ctx.arc(x,y,radius,0,Math.PI*2);
+    ctx.fill();
+  }
+  function coreStar({x, y}, color, lit, t) {
+    const pulse = still.matches ? 1 : 1+Math.sin(t*1.1+x)*.05;
+    glow(x,y,(lit ? 104 : 88)*pulse,color,lit ? .95 : .8);
+    // Four tapered rays make the core read as the brightest star.
+    [[62,1.7],[1.7,46]].forEach(([rx,ry]) => {
+      ctx.fillStyle = `rgba(${color},.75)`;
+      ctx.beginPath();
+      ctx.moveTo(x-rx*pulse,y);
+      ctx.quadraticCurveTo(x,y,x,y-ry*pulse);
+      ctx.quadraticCurveTo(x,y,x+rx*pulse,y);
+      ctx.quadraticCurveTo(x,y,x,y+ry*pulse);
+      ctx.quadraticCurveTo(x,y,x-rx*pulse,y);
+      ctx.fill();
+      ctx.fillRect(x-rx*.6,y-Math.min(ry,.6),rx*1.2,Math.min(ry,.6)*2);
+    });
+    dot(x,y,9);
+  }
+
   function draw(t) {
     const w = sky.clientWidth, h = sky.clientHeight;
     ctx.clearRect(0,0,w,h);
     ctx.drawImage(dust,still.matches ? 0 : dx,still.matches ? 0 : dy,w,h);
-    ctx.save();
-    ctx.translate(map.offsetLeft,map.offsetTop);
-    nodes.forEach((n,i) => {
-      n.x = n.left + (still.matches ? 0 : Math.sin(t*.6+i*4)*3);
-      n.y = n.top + (still.matches ? 0 : Math.cos(t*.83+i*8)*5);
-      n.li.style.left = n.x+"px";
-      n.li.style.top = n.y+"px";
-      n.y -= n.anchor;
+    groups.forEach(group => {
+      float(group.core,t,2);
+      group.nodes.forEach(node => float(node,t,4));
     });
-    links().forEach(([a,b],i) => {
-      const start=nodes[a], end=nodes[b];
-      const lit = active===a || active===b;
-      ctx.strokeStyle = lit ? "#b8d4ff" : active<0 ? "#93afff66" : "#93afff1c";
-      ctx.beginPath();
-      ctx.moveTo(start.x,start.y);
-      ctx.lineTo(end.x,end.y);
-      ctx.stroke();
-      const p = (t*.32+i*.733)%5;
-      if (p<1 && !still.matches && (active<0 || lit)) {
-        ctx.fillStyle="#e1faff";
-        ctx.shadowColor="#76acff";
-        ctx.shadowBlur=7;
+    if (active && !stacked.matches) {
+      ctx.setLineDash([3,6]);
+      ctx.strokeStyle = "#dbe6ffcc";
+      ctx.lineWidth = 1.2;
+      crossings.filter(pair => pair.includes(active)).forEach(pair => {
+        const [a,b] = [...pair].sort((m,n) => m.x-n.x);
+        // Arrive on the side without a label so the curve never covers text.
+        const arrive = b.li.dataset.side === "top" ? 80 : -90;
         ctx.beginPath();
-        ctx.arc(start.x+(end.x-start.x)*p,start.y+(end.y-start.y)*p,1.7,0,7);
-        ctx.fill();
-        ctx.shadowBlur=0;
-      }
+        ctx.moveTo(a.x,a.y);
+        ctx.bezierCurveTo(a.x+20,a.y+70,b.x-60,b.y+arrive,b.x,b.y);
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+    }
+    groups.forEach(group => {
+      const lit = active ? active.group === group : hoveredGroup === group;
+      const dim = active && !lit;
+      ctx.lineWidth = lit ? 1.6 : 1.2;
+      group.lines.forEach(([a,b],i) => {
+        ctx.strokeStyle = `rgba(${group.color},${lit ? .95 : dim ? .22 : .55})`;
+        ctx.beginPath();
+        ctx.moveTo(a.x,a.y);
+        ctx.lineTo(b.x,b.y);
+        ctx.stroke();
+        const p = (t*.32+i*.933+group.core.phase)%5;
+        if (p<1 && !still.matches && !dim) {
+          const x = a.x+(b.x-a.x)*p, y = a.y+(b.y-a.y)*p;
+          glow(x,y,8,"190,220,255",.8);
+          dot(x,y,1.6);
+        }
+      });
+      group.nodes.forEach(node => {
+        const on = node === active;
+        glow(node.x,node.y,on ? 30 : 20,group.color,on ? 1 : .85);
+        dot(node.x,node.y,on ? 5 : 3.6);
+      });
+      coreStar(group.core,group.color,lit,t);
     });
-    ctx.restore();
   }
   function animate(ms) {
     draw(ms/1000);
-    frame=requestAnimationFrame(animate);
+    frame = requestAnimationFrame(animate);
   }
   function sync() {
     cancelAnimationFrame(frame);
-    if (visible && !still.matches) frame=requestAnimationFrame(animate);
+    if (visible && !still.matches) frame = requestAnimationFrame(animate);
     else draw(0);
   }
   layout();
   new ResizeObserver(layout).observe(sky);
-  new IntersectionObserver(([entry]) => { visible=entry.isIntersecting; sync(); }).observe(sky);
-  still.onchange=sync;
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(sky);
+  still.onchange = sync;
 })();
