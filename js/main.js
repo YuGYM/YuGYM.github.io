@@ -103,10 +103,10 @@ const translations = {
     profileTitle: "A designer who connects people, product and possibility.",
     profileCopy: "I turn product research and requirements into clear workflows and interfaces. I work with PMs and engineers to bring B2B dashboards and multilingual products to life across devices.",
     capabilitiesTitle: "Capabilities",
-    evidenceIa: "Reorganized a large, multi-level product catalog for YiGuo Technology into a clear sitemap and two navigation models: hierarchical on desktop, step by step on mobile.",
+    evidenceIa: "Reorganized a large, multi-level product catalog for AI Solutions into a clear sitemap and two navigation models: hierarchical on desktop, step by step on mobile.",
     evidenceUx: "Designed <strong>about 46 core pages</strong> of a B2B platform from 0 to 1. A single site passed <strong>50,000 registrations</strong> in its first month.",
     evidenceDs: "Built a design system and Figma library from scratch, covering design tokens, light and dark modes and component guidelines. <strong>More than 10 clients</strong> have since adopted the platform template.",
-    proofIa: "View the YiGuo case",
+    proofIa: "View the AI Solutions case",
     proofUx: "View Casino Platform",
     proofDs: "View experience",
     designCapabilities: "Design capabilities",
@@ -347,7 +347,7 @@ const projects = [
   },
   {
     id: "02",
-    title: "宜國科技",
+    title: { zh: "宜國科技", en: "AI Solutions" },
     category: "UI/UX Design",
     filter: "uiux",
     color: "#1737c8",
@@ -358,7 +358,7 @@ const projects = [
     },
     website: {
       url: "https://www.aisolutions.com.tw/",
-      label: { zh: "前往宜國科技網站", en: "Visit the 宜國科技 website" }
+      label: { zh: "前往宜國科技網站", en: "Visit the AI Solutions website" }
     },
     thumbnail: {
       src: "assets/projects/ai-solutions/cover-card.jpg",
@@ -404,7 +404,7 @@ const projects = [
         paragraphs: [
           {
             zh: "宜國科技官網包含大量產品與多層級產品分類。原始需求並不是單純重新製作視覺，而是需要重新整理網站資訊架構，使使用者可以在大量產品內容中更容易理解分類關係並找到需要的產品。",
-            en: "The YiGuo Technology website contains a large catalog with multiple levels of product categories. The brief went beyond a visual redesign: the information architecture needed to be restructured so users could understand category relationships and locate products more easily."
+            en: "The AI Solutions website contains a large catalog with multiple levels of product categories. The brief went beyond a visual redesign: the information architecture needed to be restructured so users could understand category relationships and locate products more easily."
           },
           {
             zh: "我在此專案主要負責前期的 Information Architecture、Sitemap、Navigation 與 Wireframe 規劃，並依照 Desktop 與 Mobile 不同的操作特性重新設計產品瀏覽方式。",
@@ -445,7 +445,7 @@ const projects = [
           en: "Before designing the interface, I reorganized the primary content and product categories, then created a sitemap to validate the paths from the homepage into each category. It defined primary and secondary information, parent-child relationships, cross-page routes, and content that should be centralized to avoid duplication."
         },
         image: "assets/projects/ai-solutions/01-sitemap.jpg",
-        alt: { zh: "宜國科技網站 Sitemap", en: "YiGuo Technology website sitemap" },
+        alt: { zh: "宜國科技網站 Sitemap", en: "AI Solutions website sitemap" },
         caption: {
           zh: "先定義資訊層級，再進入 Wireframe，避免後期因內容結構不清而反覆修改介面。",
           en: "Define the information hierarchy before wireframing to prevent repeated interface revisions caused by an unclear content structure."
@@ -489,7 +489,7 @@ const projects = [
           en: "After confirming the sitemap and primary navigation, I translated the content structure into wireframes for approximately 10 pages. This phase validated content priority, layout hierarchy, product categories, navigation, CTA placement, form structure, and desktop/mobile layouts."
         },
         image: "assets/projects/ai-solutions/02-wireframe.jpg",
-        alt: { zh: "宜國科技網站 Desktop Wireframe", en: "YiGuo Technology desktop wireframe" }
+        alt: { zh: "宜國科技網站 Desktop Wireframe", en: "AI Solutions desktop wireframe" }
       },
       result: {
         title: { zh: "從結構走向介面", en: "From structure to interface" },
@@ -498,7 +498,7 @@ const projects = [
           en: "A clear information hierarchy and wireframe foundation gave the subsequent visual design a consistent content logic."
         },
         image: "assets/projects/ai-solutions/03-home.jpg",
-        alt: { zh: "宜國科技網站首頁成果", en: "YiGuo Technology homepage result" }
+        alt: { zh: "宜國科技網站首頁成果", en: "AI Solutions homepage result" }
       },
       learning: {
         title: "What I Learned",
@@ -703,15 +703,15 @@ function projectCard(project, index) {
     .map((tag) => `<span>${tag}</span>`).join("");
 
   article.innerHTML = `
-    <button class="project-trigger" type="button" data-project="${project.id}" aria-label="${translate("openCaseStudy", { title: project.title })}">
+    <button class="project-trigger" type="button" data-project="${project.id}" aria-label="${translate("openCaseStudy", { title: localizedValue(project.title) })}">
       <span class="project-thumb${project.thumbnail ? " has-image" : ""}" style="--project-color: ${project.color}">
         ${thumbnail}
         <span class="project-info">
-          <span class="project-title">${project.title}</span>
+          <span class="project-title">${localizedValue(project.title)}</span>
           <span class="project-tags">${tags}</span>
         </span>
         <span class="project-preview" aria-hidden="true">
-          <span class="project-title">${project.title}</span>
+          <span class="project-title">${localizedValue(project.title)}</span>
           <span class="project-preview-icon"><i class="ph ph-arrow-up-right"></i></span>
         </span>
       </span>
@@ -728,8 +728,8 @@ function renderProjectMediaItem(item, index, project) {
   const fitClass = item.fit === "contain" ? " is-contained" : "";
   const label = item.title ? `<h3 class="dialog-media-label">${item.title}</h3>` : "";
   const accessibleLabel = currentLanguage === "zh"
-    ? item.label || item.alt || translate("projectImage", { title: project.title, number: index + 1 })
-    : item.labelEn || item.altEn || translate("projectImage", { title: project.title, number: index + 1 });
+    ? item.label || item.alt || translate("projectImage", { title: localizedValue(project.title), number: index + 1 })
+    : item.labelEn || item.altEn || translate("projectImage", { title: localizedValue(project.title), number: index + 1 });
 
   if (item.small) {
     return `
@@ -840,12 +840,12 @@ function renderRelatedProjects(projectId) {
     const category = project.tags ? localizedTags(project).join(" · ") : project.category;
 
     return `
-      <button class="dialog-related-card" type="button" data-related-project="${project.id}" aria-label="${translate("viewProject", { title: project.title })}">
+      <button class="dialog-related-card" type="button" data-related-project="${project.id}" aria-label="${translate("viewProject", { title: localizedValue(project.title) })}">
         <span class="dialog-related-preview">${preview}</span>
         <span class="dialog-related-meta">
           <span>
             <span class="dialog-related-number">${project.id}</span>
-            <strong>${project.title}</strong>
+            <strong>${localizedValue(project.title)}</strong>
             <small>${category}</small>
           </span>
           <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
@@ -870,7 +870,7 @@ function openProject(projectId, trigger) {
   document.querySelector("#dialog-kicker").textContent = project.tags
     ? localizedTags(project).join("  ")
     : `${project.category} · ${project.year}`;
-  document.querySelector("#dialog-title").textContent = project.title;
+  document.querySelector("#dialog-title").textContent = localizedValue(project.title);
   document.querySelector("#dialog-summary").textContent = localizedValue(project.summary);
   const websiteLink = document.querySelector("#dialog-website");
   websiteLink.hidden = !project.website;
